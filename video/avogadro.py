@@ -3,22 +3,45 @@ Run: python3 avogadro.py  -> avogadro.mp4 (needs Pillow + ffmpeg)"""
 import math, random, subprocess, textwrap, os
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 
-W, H, FPS, DUR = 1280, 720, 24, 120
+W, H, FPS, DUR, S = 1280, 720, 24, 120, 2  # S = supersampling (smooth edges)
 F = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-f_bub, f_lbl, f_big, f_mid = (ImageFont.truetype(F, s) for s in (32, 26, 88, 60))
+f_bub, f_lbl, f_big, f_mid = (ImageFont.truetype(F, s) for s in (64, 52, 176, 120))
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "avogadro.mp4")
 random.seed(7)
 
 # ---------- background (space) ----------
-bg = Image.new("RGB", (W, H))
+class SD:  # draw wrapper: offset + supersampling
+    def __init__(s, d, ox=0, oy=0): s.d, s.ox, s.oy = d, ox, oy
+    def P(s, p):
+        if isinstance(p[0], (tuple, list)): return [((x + s.ox) * S, (y + s.oy) * S) for x, y in p]
+        return [(v + (s.ox if i % 2 == 0 else s.oy)) * S for i, v in enumerate(p)]
+    def K(s, k):
+        if "width" in k: k["width"] *= S
+        return k
+    def line(s, p, **k): s.d.line(s.P(p), **s.K(k))
+    def ellipse(s, p, **k): s.d.ellipse(s.P(p), **s.K(k))
+    def polygon(s, p, **k): s.d.polygon(s.P(p), **s.K(k))
+    def rectangle(s, p, **k): s.d.rectangle(s.P(p), **s.K(k))
+    def chord(s, p, a, b, **k): s.d.chord(s.P(p), a, b, **s.K(k))
+    def rounded_rectangle(s, p, r, **k): s.d.rounded_rectangle(s.P(p), r * S, **s.K(k))
+    def text(s, xy, txt, font, fill):
+        if txt: s.d.text(((xy[0] + s.ox) * S, (xy[1] + s.oy) * S), txt, font=font, fill=fill)
+    def textlength(s, txt, font): return s.d.textlength(txt, font=font) / S
+
+bg = Image.new("RGB", (W * S, H * S))
 bd = ImageDraw.Draw(bg)
-for y in range(H):
-    k = y / H
-    bd.line([(0, y), (W, y)], fill=(int(8 + 14 * k), int(10 + 20 * k), int(30 + 40 * k)))
-for _ in range(220):
+for y in range(H * S):
+    k = y / (H * S)
+    bd.line([(0, y), (W * S, y)], fill=(int(8 + 14 * k), int(10 + 20 * k), int(30 + 40 * k)))
+for _ in range(180):
     x, y, r = random.randint(0, W), random.randint(0, H), random.choice([1, 1, 1, 2])
     c = random.randint(120, 255)
-    bd.ellipse([x - r, y - r, x + r, y + r], fill=(c, c, min(255, c + 30)))
+    SD(bd).ellipse([x - r, y - r, x + r, y + r], fill=(c, c, min(255, c + 30)))
+TW = [(random.randint(0, W), random.randint(0, H), random.uniform(0, 6.3)) for _ in range(40)]
+DRIFT = [(random.randint(0, W), random.randint(80, H), random.uniform(0, 6.3)) for _ in range(14)]
+
+def back(v):  # ease-out with overshoot (bouncy)
+    v = max(0.0, min(1.0, v)); c = 1.70158; return 1 + (c + 1) * (v - 1) ** 3 + c * (v - 1) ** 2
 
 def ease(v):
     v = max(0.0, min(1.0, v)); return v * v * (3 - 2 * v)
@@ -36,17 +59,23 @@ def eyes(d, x, y, t, gap, look=0):
             d.ellipse([ex - 13, y - 13, ex + 13, y + 13], fill="white")
             d.ellipse([ex - 6 + look, y - 6, ex + 6 + look, y + 6], fill=(20, 20, 30))
 
-def mo(d, x, y, t, talking):  # water-molecule mascot
-    y += math.sin(t * 3) * 7
+def mo(d, x, y, t, talking, look=0):  # water-molecule mascot
+    y += math.sin(t * 3) * 7 - (abs(math.sin(t * 6)) * 12 if talking else 0)
+    wave = math.sin(t * 7) if talking else 0.3 * math.sin(t * 2)
+    for sg in (-1, 1):
+        ax, ay = x + sg * 64, y + 25
+        hx2, hy2 = ax + sg * 46, ay - 4 - 42 * max(0, wave * sg)
+        d.line([ax, ay, hx2, hy2], fill=(150, 30, 45), width=9)
+        d.ellipse([hx2 - 12, hy2 - 12, hx2 + 12, hy2 + 12], fill=(240, 240, 250))
     for hx in (x - 78, x + 78):
         d.line([x, y, hx, y - 58], fill=(200, 200, 215), width=10)
         d.ellipse([hx - 34, y - 92, hx + 34, y - 24], fill=(240, 240, 250), outline=(170, 170, 190), width=3)
     d.ellipse([x - 72, y - 72, x + 72, y + 72], fill=(225, 65, 75), outline=(150, 30, 45), width=4)
-    eyes(d, x, y - 18, t, 26, -3)
+    eyes(d, x, y - 18, t, 26, look)
     mouth(d, x, y + 22, t, talking)
 
-def profe(d, x, y, t, talking):  # Avogadro-style scientist
-    y += math.sin(t * 2.2) * 4
+def profe(d, x, y, t, talking, look=3):  # Avogadro-style scientist
+    y += math.sin(t * 2.2) * 4 - (abs(math.sin(t * 5)) * 6 if talking else 0)
     d.polygon([(x - 60, y + 55), (x + 60, y + 55), (x + 85, y + 260), (x - 85, y + 260)], fill=(235, 238, 245))
     d.polygon([(x - 14, y + 55), (x + 14, y + 55), (x, y + 110)], fill=(60, 90, 160))
     ang = -0.9 + (0.55 * math.sin(t * 6) if talking else 0)
@@ -57,7 +86,7 @@ def profe(d, x, y, t, talking):  # Avogadro-style scientist
         d.ellipse([x + sx - 26, y - 40, x + sx + 26, y + 10], fill=(215, 215, 225))
     d.ellipse([x - 52, y - 58, x + 52, y + 52], fill=(240, 200, 160))
     d.chord([x - 50, y - 62, x + 50, y - 10], 180, 360, fill=(70, 50, 40))
-    eyes(d, x, y - 8, t, 20, 3)
+    eyes(d, x, y - 8, t, 20, look)
     for ex in (x - 20, x + 20):
         d.ellipse([ex - 17, y - 25, ex + 17, y + 9], outline=(40, 40, 50), width=3)
     mouth(d, x, y + 22, t, talking, 12)
@@ -170,7 +199,7 @@ def scene4(d, t, lt):
         ctext(d, "1971: the mole = official SI unit", 230, f_lbl, (200, 220, 255))
     if lt > 8:
         k = ease((lt - 8) / 1.2)
-        ctext(d, "6.02214076 × 10²³", 220 + 30 * (1 - k), f_mid, (int(255 * k), int(230 * k), int(120 * k)))
+        ctext(d, f"{6.02214076 * ease((lt - 8) / 2.5):.8f} × 10²³", 220 + 30 * (1 - k), f_mid, (int(255 * k), int(230 * k), int(120 * k)))
 
 def scene5(d, t, lt):
     labels = ["water", "reactions", "stars", "you!"]
@@ -201,27 +230,36 @@ def scene5(d, t, lt):
 DRAW = [scene1, scene2, scene3, scene4, scene5]
 
 def frame(t):
-    img = bg.copy(); d = ImageDraw.Draw(img)
+    img = bg.copy(); raw = ImageDraw.Draw(img); d = SD(raw)
+    for x, y, ph in TW:
+        c = int(140 + 115 * (0.5 + 0.5 * math.sin(t * 2.5 + ph)))
+        d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=(c, c, 255))
+    for i, (x, y, ph) in enumerate(DRIFT):
+        xx, yy = (x + t * 10 * (1 + i % 3)) % (W + 60) - 30, y + 20 * math.sin(t * 0.5 + ph)
+        d.ellipse([xx - 4 - i % 3, yy - 4 - i % 3, xx + 4 + i % 3, yy + 4 + i % 3], fill=(45, 55, 105))
     si = min(4, next(i for i, (a, b) in enumerate(SCENES) if t < b or i == 4))
     a, b = SCENES[si]; lt = t - a
-    DRAW[si](d, t, lt)
+    ox = 0  # push transition between scenes
+    if si > 0 and lt < 0.7: ox = W * (1 - ease(lt / 0.7))
+    elif si < 4 and b - t < 0.7: ox = -W * ease(1 - (b - t) / 0.7)
+    DRAW[si](SD(raw, ox), t, lt)
     cur = next((ln for ln in LINES if ln[1] <= t < ln[2]), None)
-    show_p = si > 0
-    if show_p:
-        profe(d, PX, PY, t, bool(cur and cur[0] == P))
-    mo(d, MX, MY, t, bool(cur and cur[0] == M))
+    sp = cur[0] if cur else None
+    if si > 0:
+        profe(d, PX - 380 * (1 - back((t - 20) / 1.2)), PY, t, sp == P, 4 if sp != P else 0)
+    mo(d, MX + 420 * (1 - back(t / 1.3)), MY, t, sp == M, -5 if sp == P else 0)
     if cur:
-        bubble(d, cur[3], PX if cur[0] == P else MX - 40, (t - cur[1]) * 40 / len(cur[3]))
+        k = t - cur[1]
+        bubble(SD(raw, 0, -90 * (1 - back(k / 0.45))), cur[3], PX if sp == P else MX - 40, k * 40 / len(cur[3]))
     if si == 4 and lt > 18.2:
         k = ease((lt - 18.2) / 0.8)
-        img = Image.blend(img, Image.new("RGB", (W, H), (8, 10, 30)), k)
-        d = ImageDraw.Draw(img)
-        ctext(d, "Avogadro's Number", 270, f_mid, (255, 230, 120))
-        ctext(d, "6.022 × 10²³", 360, f_mid, (255, 255, 255))
-    fade = min(1, lt / 0.5, (b - t) / 0.5) if not (si == 4 and lt > 18) else min(1, lt / 0.5)
-    if fade < 1:
-        img = ImageEnhance.Brightness(img).enhance(max(0, fade))
-    return img
+        img = Image.blend(img, Image.new("RGB", (W * S, H * S), (8, 10, 30)), k)
+        d = SD(ImageDraw.Draw(img))
+        ctext(d, "Avogadro's Number", 270 - 30 * (1 - k), f_mid, (255, 230, 120))
+        ctext(d, "6.022 × 10²³", 360 + 30 * (1 - k), f_mid, (255, 255, 255))
+    if t < 0.6:
+        img = ImageEnhance.Brightness(img).enhance(t / 0.6)
+    return img.resize((W, H), Image.LANCZOS)
 
 if __name__ == "__main__":
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
