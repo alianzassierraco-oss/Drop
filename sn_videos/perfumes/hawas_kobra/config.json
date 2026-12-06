@@ -1,0 +1,189 @@
+{
+ "serie": "RESEÑA EXPRESS #02",
+ "producto": "HAWAS KOBRA",
+ "sub": "Rasasi · For Him",
+ "foto": "frasco.png",
+ "dupe_foto": "dupe.png",
+ "paleta": "esmeralda",
+ "gancho": "¿LUJO POR MENOS?",
+ "dupe_txt": "ES DUPE DE ESTE",
+ "notas": [
+  [
+   "SALIDA",
+   "Jengibre · Bergamota · Naranja tangerina"
+  ],
+  [
+   "CORAZÓN",
+   "Té verde · Neroli · Canela"
+  ],
+  [
+   "FONDO",
+   "Almizcle · Notas amaderadas · Ámbar"
+  ]
+ ],
+ "acordes": [
+  [
+   "Cítrico",
+   100,
+   [
+    175,
+    170,
+    30
+   ]
+  ],
+  [
+   "Fresco especiado",
+   86,
+   [
+    100,
+    160,
+    50
+   ]
+  ],
+  [
+   "Fresco",
+   68,
+   [
+    60,
+    150,
+    175
+   ]
+  ],
+  [
+   "Verde",
+   61,
+   [
+    60,
+    140,
+    80
+   ]
+  ],
+  [
+   "Almizclado",
+   54,
+   [
+    130,
+    110,
+    150
+   ]
+  ],
+  [
+   "Amaderado",
+   47,
+   [
+    140,
+    110,
+    80
+   ]
+  ],
+  [
+   "Atalcado",
+   47,
+   [
+    160,
+    140,
+    130
+   ]
+  ],
+  [
+   "Floral blanco",
+   44,
+   [
+    150,
+    150,
+    170
+   ]
+  ]
+ ],
+ "stats": [
+  [
+   "DURACIÓN",
+   7
+  ],
+  [
+   "PROYECCIÓN",
+   7
+  ],
+  [
+   "PRECIO / CALIDAD",
+   10
+  ]
+ ],
+ "uso": [
+  [
+   "DÍA",
+   1
+  ],
+  [
+   "OFICINA",
+   1
+  ],
+  [
+   "CALOR",
+   1
+  ],
+  [
+   "CITAS",
+   1
+  ],
+  [
+   "NOCHE",
+   0
+  ],
+  [
+   "FIESTAS",
+   0
+  ]
+ ],
+ "nota_final": "8.7",
+ "sello": "RECOMENDADO",
+ "cta_txt": "DECANTS DISPONIBLES",
+ "salida": "hawas_kobra.mp4",
+ "escenas": [
+  [
+   "hook",
+   "¿Huele a perfume de lujo por mucho menos? Míralo.",
+   "¿Huele a perfume de lujo... por mucho menos? Míralo."
+  ],
+  [
+   "reveal",
+   "Este es el Hawas Kobra de Rasasi.",
+   "Este es el Jawás Kobra, de Rasasi."
+  ],
+  [
+   "notas",
+   "Abre con jengibre, bergamota y tangerina. En el corazón té verde, neroli y canela. Y de fondo almizcle, maderas y ámbar.",
+   "Abre con jengibre, bergamota y tangerina. En el corazón, té verde, neroli y canela. Y de fondo, almizcle, maderas y ámbar."
+  ],
+  [
+   "acordes",
+   "Es cítrico, fresco y especiado, con un toque verde y almizclado.",
+   "Es cítrico, fresco y especiado, con un toque verde y almizclado."
+  ],
+  [
+   "dupe",
+   "Y lo mejor: es dupe de este perfume de lujo.",
+   "Y lo mejor: es dupe de este perfume de lujo."
+  ],
+  [
+   "stats",
+   "Proyecta bien y el precio es imbatible.",
+   "Proyecta bien, y el precio es imbatible."
+  ],
+  [
+   "uso",
+   "Perfecto para el día, la oficina y el calor. Para la noche, hay mejores opciones.",
+   "Perfecto para el día, la oficina y el calor. Para la noche, hay mejores opciones."
+  ],
+  [
+   "veredicto",
+   "Mi veredicto: 8.7 de 10.",
+   "Mi veredicto: ocho punto siete, de diez."
+  ],
+  [
+   "cta",
+   "Pídelo en decant en SN Decants y síguenos.",
+   "Pídelo en decant, en ese ene Decants. Y síguenos."
+  ]
+ ]
+}

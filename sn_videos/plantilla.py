@@ -118,6 +118,23 @@ def sc_reveal(im,d,t,dur):
     bottle(im,540,930,lerp(1.25,1.0,ease((t-0.35)/0.5)),1,t)
     a=back((t-0.6)/0.5); x=lerp(-500,540,a)
     d.rounded_rectangle([x-330,1340,x+330,1470],20,fill=(15,15,20),outline=G,width=4); d.text((x,1385),C["producto"],font=FB(64),fill=G,anchor="mm"); d.text((x,1440),C["sub"],font=FR(32),fill=(200,200,210),anchor="mm")
+DUPE=None
+def paste_h(im,img,cx,cy,h,rot=0):
+    L=img.resize((int(img.width*h/img.height),int(h)),Image.LANCZOS).filter(ImageFilter.UnsharpMask(2,60,2))
+    if rot: L=L.rotate(rot,expand=True,resample=Image.BICUBIC)
+    im.paste(L,(int(cx-L.width/2),int(cy-L.height/2)),L)
+def sc_dupe(im,d,t,dur):
+    global DUPE
+    if DUPE is None: DUPE=Image.open(C["dupe_foto"]).convert("RGBA")
+    a=back(t/0.5); pill(d,540,lerp(150,330,a),C.get("dupe_txt","ES DUPE DE ESTE"),FB(62),(15,15,20),G)
+    paste_h(im,FOTO,lerp(540,290,ease(t/0.6)),900,640)
+    b=back((t-0.5)/0.6)
+    if b>0: paste_h(im,DUPE,lerp(1400,800,b),900,600,rot=4*(1-min(1,b)))
+    c=back((t-1.1)/0.4)
+    if c>0:
+        r=70*c; d.ellipse([540-r,900-r,540+r,900+r],fill=G); d.text((540,895),"≈",font=FB(int(110*c)),fill=(15,15,20),anchor="mm")
+    if t>1.6:
+        for x,lb in ((290,"PRECIO BAJO"),(800,"LUJO")): pill(d,x,1300,lb,FB(40),(15,15,20) if lb=="LUJO" else "white",(235,235,240) if lb=="LUJO" else (60,170,110))
 def sc_acordes(im,d,t,dur):
     d.text((540,320),"ACORDES",font=FB(76),fill="white",anchor="mm")
     for i,(k,v,c) in enumerate(C["acordes"]):
@@ -177,7 +194,7 @@ def sc_cta(im,d,t,dur):
     if C.get("cta_txt") and t>0.4: pill(d,540,1480,C["cta_txt"],FB(40),(15,15,20),G)
     if t>1.2:
         hx,hy=lerp(800,540+ww/2-120,ease((t-1.2)/0.25)),lerp(1600,y+40,ease((t-1.2)/0.25)); d.ellipse([hx-38,hy-38,hx+38,hy+38],fill=(255,255,255),outline=(0,0,0),width=4)
-SC={"acordes":sc_acordes,"hook":sc_hook,"reveal":sc_reveal,"notas":sc_notas,"stats":sc_stats,"uso":sc_uso,"veredicto":sc_veredicto,"cta":sc_cta}
+SC={"dupe":sc_dupe,"acordes":sc_acordes,"hook":sc_hook,"reveal":sc_reveal,"notas":sc_notas,"stats":sc_stats,"uso":sc_uso,"veredicto":sc_veredicto,"cta":sc_cta}
 load_foto()
 out=sys.argv[2] if len(sys.argv)>2 else "../reseña_ejemplo.mp4"
 pr=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-c:v","libx264","-pix_fmt","yuv420p","-crf","20",out],stdin=subprocess.PIPE)
@@ -185,7 +202,7 @@ n=len(C["guion"])
 for si,g_ in enumerate(C["guion"]):
     dur,kind,txt=g_[:3]; span=g_[4] if len(g_)>4 else dur*0.92
     for f in range(int(dur*FPS)):
-        t=f/FPS; im=Image.blend(BG,ImageChops.add(BG,GL),1.0) if kind in("hook","reveal","notas","cta","acordes") else BG.copy(); d=ImageDraw.Draw(im)
+        t=f/FPS; im=Image.blend(BG,ImageChops.add(BG,GL),1.0) if kind in("hook","reveal","notas","cta","acordes","dupe") else BG.copy(); d=ImageDraw.Draw(im)
         for x,y,r,v in PART:
             yy=(y-t*v-si*40)%H; c=tuple(int(lerp(C["bg2"][i],G[i],0.25+0.35*(0.5+0.5*math.sin(t*2+x)))) for i in range(3)); d.ellipse([x-r/2,yy-r/2,x+r/2,yy+r/2],fill=c)
         SC[kind](im,d,t,dur); d=ImageDraw.Draw(im)

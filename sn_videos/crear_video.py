@@ -14,15 +14,22 @@ PALETAS={ # cada video con colores distintos
 "rosa":{"gold":[255,140,200],"acc":[150,230,255],"bg1":[16,6,14],"bg2":[45,14,38]}}
 c.update(PALETAS[c.get("paleta") or random.choice(list(PALETAS))])
 c.setdefault("marca","SN DECANTS"); c.setdefault("usuario","SN DECANTS"); c.setdefault("logo",os.path.join(AQUI,"logo_sn.png"))
-if c.get("foto") and not os.path.isabs(c["foto"]): c["foto"]=os.path.join(base,c["foto"])
-MIN={"hook":3.0,"reveal":3.4,"notas":8.0,"acordes":5.0,"stats":4.8,"uso":5.2,"veredicto":4.3,"cta":4.2}
+for key in ("foto","dupe_foto"):
+    if c.get(key) and not os.path.isabs(c[key]): c[key]=os.path.join(base,c[key])
+MIN={"dupe":4.5,"hook":3.0,"reveal":3.4,"notas":8.0,"acordes":5.0,"stats":4.8,"uso":5.2,"veredicto":4.3,"cta":4.2}
 from kokoro_onnx import Kokoro
 k=Kokoro(os.path.join(AQUI,"voz/kokoro-v1.0.int8.onnx"),os.path.join(AQUI,"voz/voices-v1.0.bin"))
 aud=[];guion=[];sr=24000
 for kind,sub,voz in c["escenas"]:
-    a,sr=k.create(voz,voice=c.get("voz","em_alex"),speed=1.1,lang="es"); L=len(a)/sr; dur=round(max(MIN[kind],L+0.6),2)
+    import re
+    parts=[p for p in re.split(r'(?<=[.!?…])\s+',voz) if p.strip()]; segs=[]
+    for p in parts:
+        x,sr=k.create(p,voice=c.get("voz","em_alex"),speed=c.get("velocidad",1.0),lang="es"); segs+= [x,np.zeros(int(0.22*sr))]
+    a=np.concatenate(segs[:-1]); L=len(a)/sr; dur=round(max(MIN[kind],L+0.6),2)
     pad=np.zeros(int(dur*sr)); pad[int(0.15*sr):int(0.15*sr)+len(a)]=a; aud.append(pad); guion.append([dur,kind,sub,"",L])
-v=np.concatenate(aud); T=len(v)/sr; t=np.arange(len(v))/sr; beat=60/96
+v=np.concatenate(aud); vr=os.path.join(base,"_v.wav"); vf=os.path.join(base,"_vf.wav"); sf.write(vr,v,sr)
+subprocess.run(["ffmpeg","-y","-loglevel","error","-i",vr,"-af","highpass=f=90,equalizer=f=200:t=q:w=1:g=2,equalizer=f=3500:t=q:w=1.5:g=3,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,aecho=0.85:0.6:35|70:0.10|0.05,loudnorm=I=-15:TP=-1.5",vf],check=True)
+v,_=sf.read(vf); v=v[:len(np.concatenate(aud))] if v.ndim==1 else v[:,0]; os.remove(vr); os.remove(vf); T=len(v)/sr; t=np.arange(len(v))/sr; beat=60/96
 chords=[(55,65.4,82.4),(49,58.3,73.4),(43.65,52,65.4),(49,61.7,73.4)]; mus=np.zeros_like(v)
 for bi in range(int(T/(beat*4))+1):
     f=chords[bi%4]; s0=int(bi*beat*4*sr); s1=min(len(v),int((bi+1)*beat*4*sr)); tt=t[s0:s1]-bi*beat*4
