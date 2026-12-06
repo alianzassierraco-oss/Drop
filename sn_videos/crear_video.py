@@ -28,8 +28,8 @@ for kind,sub,voz in c["escenas"]:
     a=np.concatenate(segs[:-1]); L=len(a)/sr; dur=round(max(MIN[kind],L+0.6),2)
     pad=np.zeros(int(dur*sr)); pad[int(0.15*sr):int(0.15*sr)+len(a)]=a; aud.append(pad); guion.append([dur,kind,sub,"",L])
 v=np.concatenate(aud); vr=os.path.join(base,"_v.wav"); vf=os.path.join(base,"_vf.wav"); sf.write(vr,v,sr)
-subprocess.run(["ffmpeg","-y","-loglevel","error","-i",vr,"-af","highpass=f=90,equalizer=f=200:t=q:w=1:g=2,equalizer=f=3500:t=q:w=1.5:g=3,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,aecho=0.85:0.6:35|70:0.10|0.05,loudnorm=I=-15:TP=-1.5",vf],check=True)
-v,_=sf.read(vf); v=v[:len(np.concatenate(aud))] if v.ndim==1 else v[:,0]; os.remove(vr); os.remove(vf); T=len(v)/sr; t=np.arange(len(v))/sr; beat=60/96
+subprocess.run(["ffmpeg","-y","-loglevel","error","-i",vr,"-af","highpass=f=90,equalizer=f=200:t=q:w=1:g=2,equalizer=f=3500:t=q:w=1.5:g=3,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,aecho=0.85:0.6:35|70:0.10|0.05,loudnorm=I=-15:TP=-1.5","-ar",str(sr),"-ac","1",vf],check=True)
+v,_=sf.read(vf); v=np.pad(v,(0,max(0,len(t0:=np.concatenate(aud))-len(v))))[:len(t0)]; os.remove(vr); os.remove(vf); T=len(v)/sr; t=np.arange(len(v))/sr; beat=60/96
 chords=[(55,65.4,82.4),(49,58.3,73.4),(43.65,52,65.4),(49,61.7,73.4)]; mus=np.zeros_like(v)
 for bi in range(int(T/(beat*4))+1):
     f=chords[bi%4]; s0=int(bi*beat*4*sr); s1=min(len(v),int((bi+1)*beat*4*sr)); tt=t[s0:s1]-bi*beat*4
