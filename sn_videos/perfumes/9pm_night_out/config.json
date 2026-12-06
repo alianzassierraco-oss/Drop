@@ -1,0 +1,188 @@
+{
+ "serie": "RESEÑA EXPRESS #01",
+ "producto": "9PM NIGHT OUT",
+ "sub": "Afnan · Extrait de Parfum",
+ "etiqueta": "9",
+ "liquido": [
+  150,
+  95,
+  45
+ ],
+ "gancho": "¿PARA SALIR DE NOCHE?",
+ "notas": [
+  [
+   "SALIDA",
+   "Pitahaya · Coñac · Lavanda · Manzana · Bergamota"
+  ],
+  [
+   "CORAZÓN",
+   "Toffee · Gamuza · Cardamomo · Cedro · Mahonial"
+  ],
+  [
+   "FONDO",
+   "Haba tonka · Akigalawood · Ambrofix · Pachulí"
+  ]
+ ],
+ "stats": [
+  [
+   "DURACIÓN",
+   9
+  ],
+  [
+   "PROYECCIÓN",
+   8
+  ],
+  [
+   "PRECIO / CALIDAD",
+   9
+  ]
+ ],
+ "uso": [
+  [
+   "NOCHE",
+   1
+  ],
+  [
+   "CITAS",
+   1
+  ],
+  [
+   "FIESTAS",
+   1
+  ],
+  [
+   "OFICINA",
+   0
+  ],
+  [
+   "DÍA",
+   0
+  ],
+  [
+   "CALOR",
+   0
+  ]
+ ],
+ "nota_final": "8.9",
+ "sello": "RECOMENDADO",
+ "cta_txt": "DECANTS DISPONIBLES",
+ "foto": "frasco.png",
+ "acordes": [
+  [
+   "Amaderado",
+   100,
+   [
+    110,
+    70,
+    30
+   ]
+  ],
+  [
+   "Frutal",
+   93,
+   [
+    215,
+    85,
+    55
+   ]
+  ],
+  [
+   "Especiado cálido",
+   89,
+   [
+    175,
+    60,
+    35
+   ]
+  ],
+  [
+   "Dulce",
+   88,
+   [
+    200,
+    65,
+    65
+   ]
+  ],
+  [
+   "Tropical",
+   79,
+   [
+    195,
+    145,
+    50
+   ]
+  ],
+  [
+   "Aromático",
+   72,
+   [
+    70,
+    125,
+    110
+   ]
+  ],
+  [
+   "Lavanda",
+   63,
+   [
+    110,
+    90,
+    135
+   ]
+  ],
+  [
+   "Vainilla",
+   55,
+   [
+    150,
+    150,
+    120
+   ]
+  ]
+ ],
+ "paleta": "oro_azul",
+ "salida": "9pm_night_out.mp4",
+ "escenas": [
+  [
+   "hook",
+   "¿El 9PM pero para salir de noche? Míralo.",
+   "¿El nueve pe eme... pero para salir de noche? Míralo."
+  ],
+  [
+   "reveal",
+   "Este es el 9PM Night Out de Afnan, en versión extrait.",
+   "Este es el Nueve Pe Eme Nait Aut, de Afnan. En versión extrait."
+  ],
+  [
+   "notas",
+   "Abre con pitahaya, coñac, lavanda y manzana. En el corazón toffee, gamuza y cardamomo. Y de fondo tonka, maderas y pachulí.",
+   "Abre con pitahaya, coñac, lavanda y manzana. En el corazón, tofi, gamuza y cardamomo. Y de fondo, tonka, maderas y pachulí."
+  ],
+  [
+   "acordes",
+   "Es amaderado, frutal, especiado y dulce, con un toque tropical.",
+   "Es amaderado, frutal, especiado y dulce, con un toque tropical."
+  ],
+  [
+   "stats",
+   "Dura muchísimo y proyecta fuerte.",
+   "Dura muchísimo, y proyecta fuerte."
+  ],
+  [
+   "uso",
+   "Úsalo de noche, en citas y en fiestas. De día y en calor, mejor no.",
+   "Úsalo de noche, en citas y en fiestas. De día y en calor, mejor no."
+  ],
+  [
+   "veredicto",
+   "Mi veredicto: 8.9 de 10.",
+   "Mi veredicto: ocho punto nueve, de diez."
+  ],
+  [
+   "cta",
+   "Pídelo en decant en SN Decants y síguenos.",
+   "Pídelo en decant, en ese ene Decants. Y síguenos."
+  ]
+ ]
+}
