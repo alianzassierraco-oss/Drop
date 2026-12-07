@@ -3,15 +3,34 @@
     "hero": {
       "type": "hero",
       "blocks": {
-        "t1": { "type": "trust", "settings": { "text": "Compra segura" } },
-        "t2": { "type": "trust", "settings": { "text": "Pago protegido" } },
-        "t3": { "type": "trust", "settings": { "text": "Asesoría personalizada" } }
+        "t1": {
+          "type": "trust",
+          "settings": {
+            "text": "Compra segura"
+          }
+        },
+        "t2": {
+          "type": "trust",
+          "settings": {
+            "text": "Pago protegido"
+          }
+        },
+        "t3": {
+          "type": "trust",
+          "settings": {
+            "text": "Asesoría personalizada"
+          }
+        }
       },
-      "block_order": ["t1", "t2", "t3"],
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ],
       "settings": {
         "eyebrow": "Perfumería de autor",
-        "heading": "El lujo de <em>tu firma</em> olfativa",
-        "text": "<p>Fragancias seleccionadas para cada momento. Descubre nuestras promociones y encuentra el aroma que te define.</p>",
+        "heading": "Decants de <em>alta perfumería</em>",
+        "text": "<p>Prueba las fragancias más deseadas en 10 ml y 5 ml, o ahorra con nuestros combos.</p>",
         "button_label": "Comprar ahora",
         "button2_label": "Ver promociones",
         "button2_link": "",
@@ -25,25 +44,121 @@
     "trust_strip": {
       "type": "trust-strip",
       "blocks": {
-        "s1": { "type": "item", "settings": { "icon": "truck", "title": "Envíos", "text": "[Cobertura y tiempos de envío]" } },
-        "s2": { "type": "item", "settings": { "icon": "lock", "title": "Pago seguro", "text": "Checkout protegido" } },
-        "s3": { "type": "item", "settings": { "icon": "chat", "title": "Atención", "text": "Te asesoramos por WhatsApp" } },
-        "s4": { "type": "item", "settings": { "icon": "return", "title": "Cambios", "text": "[Resumen de tu política]" } }
+        "s1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Envíos",
+            "text": "[Cobertura y tiempos de envío]"
+          }
+        },
+        "s2": {
+          "type": "item",
+          "settings": {
+            "icon": "lock",
+            "title": "Pago seguro",
+            "text": "Checkout protegido"
+          }
+        },
+        "s3": {
+          "type": "item",
+          "settings": {
+            "icon": "chat",
+            "title": "Atención",
+            "text": "Te asesoramos por WhatsApp"
+          }
+        },
+        "s4": {
+          "type": "item",
+          "settings": {
+            "icon": "return",
+            "title": "Cambios",
+            "text": "[Resumen de tu política]"
+          }
+        }
       },
-      "block_order": ["s1", "s2", "s3", "s4"],
-      "settings": { "scheme": "light" }
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "scheme": "light"
+      }
     },
     "promotions": {
       "type": "promotions",
       "blocks": {
-        "p1": { "type": "promo", "settings": { "layout": "featured", "badge": "bestseller", "kicker": "Promoción destacada", "text": "<p>[Describe brevemente tu mejor oferta.]</p>", "button_label": "Aprovechar oferta" } },
-        "p2": { "type": "promo", "settings": { "layout": "standard", "badge": "2x1", "offer_text": "2x1", "kicker": "Promoción 2x1", "text": "<p>[Condiciones de la promoción 2x1.]</p>", "button_label": "Quiero el 2x1" } },
-        "p3": { "type": "promo", "settings": { "layout": "standard", "badge": "special", "kicker": "Descuento especial", "text": "<p>[Detalle del descuento.]</p>", "button_label": "Ver oferta" } },
-        "p4": { "type": "promo", "settings": { "layout": "standard", "badge": "low", "kicker": "Edición limitada", "text": "<p>[Usa esta etiqueta solo si es real.]</p>", "button_label": "Comprar" } },
-        "p5": { "type": "promo", "settings": { "layout": "standard", "badge": "none", "kicker": "Promoción", "button_label": "Comprar" } },
-        "p6": { "type": "promo", "settings": { "layout": "standard", "badge": "none", "kicker": "Promoción", "button_label": "Comprar" } }
+        "p1": {
+          "type": "promo",
+          "settings": {
+            "product": "combo-clean",
+            "layout": "featured",
+            "badge": "special",
+            "kicker": "Combo 5 ml · 3 decants",
+            "button_label": "Aprovechar oferta"
+          }
+        },
+        "p2": {
+          "type": "promo",
+          "settings": {
+            "product": "combo-dia-noche",
+            "layout": "standard",
+            "badge": "none",
+            "kicker": "Combo 5 ml · 2 decants",
+            "button_label": "Comprar combo"
+          }
+        },
+        "p3": {
+          "type": "promo",
+          "settings": {
+            "product": "combo-hawas",
+            "layout": "standard",
+            "badge": "none",
+            "kicker": "Combo 5 ml · 3 decants",
+            "button_label": "Comprar combo"
+          }
+        },
+        "p4": {
+          "type": "promo",
+          "settings": {
+            "product": "combo-tropical",
+            "layout": "standard",
+            "badge": "none",
+            "kicker": "Combo 5 ml",
+            "button_label": "Comprar"
+          }
+        },
+        "p5": {
+          "type": "promo",
+          "settings": {
+            "product": "combo-verano",
+            "layout": "standard",
+            "badge": "none",
+            "kicker": "Combo 5 ml",
+            "button_label": "Comprar"
+          }
+        },
+        "p6": {
+          "type": "promo",
+          "settings": {
+            "product": "combo-party",
+            "layout": "standard",
+            "badge": "none",
+            "kicker": "Combo 5 ml",
+            "button_label": "Comprar"
+          }
+        }
       },
-      "block_order": ["p1", "p2", "p3", "p4", "p5", "p6"],
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6"
+      ],
       "settings": {
         "anchor": "promociones",
         "scheme": "cream",
@@ -55,11 +170,79 @@
     "combos": {
       "type": "combos",
       "blocks": {
-        "c1": { "type": "combo", "settings": { "kicker": "Combo", "items": "[Perfume 1]\n[Perfume 2]", "button_label": "Quiero este combo" } },
-        "c2": { "type": "combo", "settings": { "kicker": "Combo", "items": "[Perfume 1]\n[Perfume 2]\n[Perfume 3]", "button_label": "Quiero este combo" } },
-        "c3": { "type": "combo", "settings": { "kicker": "Combo regalo", "items": "[Perfume 1]\n[Perfume 2]", "button_label": "Quiero este combo" } }
+        "c1": {
+          "type": "combo",
+          "settings": {
+            "product": "combo-duo-ysl",
+            "kicker": "Decants de 5 ml",
+            "items": "YSL Y EDP\nYSL MYSLF EDP",
+            "button_label": "Quiero este combo"
+          }
+        },
+        "c2": {
+          "type": "combo",
+          "settings": {
+            "product": "combo-party",
+            "kicker": "Decants de 5 ml",
+            "items": "9PM Night Out\nScandal Le Parfum\nValentino Born in Roma Intense",
+            "button_label": "Quiero este combo"
+          }
+        },
+        "c3": {
+          "type": "combo",
+          "settings": {
+            "product": "combo-clean",
+            "kicker": "Decants de 5 ml",
+            "items": "Bois Impérial\nYSL Y EDP\nYSL MYSLF EDP",
+            "button_label": "Quiero este combo"
+          }
+        },
+        "c4": {
+          "type": "combo",
+          "settings": {
+            "product": "combo-verano",
+            "kicker": "Decants de 5 ml",
+            "items": "Khamrah Waha\nArt of Universe\nHawas Tropical",
+            "button_label": "Quiero este combo"
+          }
+        },
+        "c5": {
+          "type": "combo",
+          "settings": {
+            "product": "combo-tropical",
+            "kicker": "Decants de 5 ml",
+            "items": "Odyssey Go Mango\nArt of Universe\nHawas Tropical",
+            "button_label": "Quiero este combo"
+          }
+        },
+        "c6": {
+          "type": "combo",
+          "settings": {
+            "product": "combo-dia-noche",
+            "kicker": "Decants de 5 ml",
+            "items": "YSL Y EDP\nScandal Le Parfum",
+            "button_label": "Quiero este combo"
+          }
+        },
+        "c7": {
+          "type": "combo",
+          "settings": {
+            "product": "combo-hawas",
+            "kicker": "Decants de 5 ml",
+            "items": "Hawas Tropical\nHawas Ice\nHawas Kobra",
+            "button_label": "Quiero este combo"
+          }
+        }
       },
-      "block_order": ["c1", "c2", "c3"],
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7"
+      ],
       "settings": {
         "anchor": "combos",
         "scheme": "dark",
@@ -76,28 +259,70 @@
         "scheme": "light",
         "eyebrow": "Catálogo",
         "heading": "Encuentra tu fragancia",
-        "limit": 12,
+        "limit": 13,
         "columns": 4,
         "show_desc": true,
         "filter_by": "type",
         "tag_prefix": "familia:",
-        "button_label": "Ver todo el catálogo"
+        "button_label": "",
+        "collection": "perfumes"
       }
     },
     "trust": {
       "type": "trust",
       "blocks": {
-        "b1": { "type": "item", "settings": { "icon": "truck", "title": "Envíos", "text": "<p>[Indica aquí tu cobertura, tiempos y costos de envío.]</p>" } },
-        "b2": { "type": "item", "settings": { "icon": "card", "title": "Medios de pago", "text": "<p>Pagos procesados de forma segura. [Lista los medios de pago que aceptas.]</p>" } },
-        "b3": { "type": "item", "settings": { "icon": "chat", "title": "Atención al cliente", "text": "<p>Escríbenos y te ayudamos a elegir tu fragancia. [Horario de atención]</p>" } },
-        "b4": { "type": "item", "settings": { "icon": "return", "title": "Cambios y devoluciones", "text": "<p>[Resume aquí tu política de cambios y devoluciones.]</p>" } }
+        "b1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Envíos",
+            "text": "<p>[Indica aquí tu cobertura, tiempos y costos de envío.]</p>"
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "icon": "card",
+            "title": "Medios de pago",
+            "text": "<p>Pagos procesados de forma segura. [Lista los medios de pago que aceptas.]</p>"
+          }
+        },
+        "b3": {
+          "type": "item",
+          "settings": {
+            "icon": "chat",
+            "title": "Atención al cliente",
+            "text": "<p>Escríbenos y te ayudamos a elegir tu fragancia. [Horario de atención]</p>"
+          }
+        },
+        "b4": {
+          "type": "item",
+          "settings": {
+            "icon": "return",
+            "title": "Cambios y devoluciones",
+            "text": "<p>[Resume aquí tu política de cambios y devoluciones.]</p>"
+          }
+        }
       },
-      "block_order": ["b1", "b2", "b3", "b4"],
-      "settings": { "scheme": "cream", "eyebrow": "Tu compra, en buenas manos", "heading": "Compra con tranquilidad" }
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "Tu compra, en buenas manos",
+        "heading": "Compra con tranquilidad"
+      }
     },
     "testimonials": {
       "type": "testimonials",
-      "settings": { "scheme": "cream", "eyebrow": "Opiniones", "heading": "Lo que dicen nuestros clientes" }
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "Opiniones",
+        "heading": "Lo que dicen nuestros clientes"
+      }
     },
     "cta": {
       "type": "cta-banner",
@@ -110,5 +335,14 @@
       }
     }
   },
-  "order": ["hero", "trust_strip", "promotions", "combos", "catalog", "trust", "testimonials", "cta"]
+  "order": [
+    "hero",
+    "trust_strip",
+    "promotions",
+    "combos",
+    "catalog",
+    "trust",
+    "testimonials",
+    "cta"
+  ]
 }
