@@ -138,17 +138,17 @@
  "nota_final": "8.7",
  "sello": "RECOMENDADO",
  "cta_txt": "DECANTS DISPONIBLES",
- "salida": "hawas_kobra.mp4",
+ "salida": "hawas_kobra_elevenlabs.mp4",
  "escenas": [
   [
    "hook",
    "Mira este video antes de comprar el Hawas Kobra.",
-   "¿Huele a perfume de lujo... por mucho menos? Míralo."
+   "Mira este video antes de comprar el Hawás Kobra."
   ],
   [
    "reveal",
    "Este es el Hawas Kobra de Rasasi.",
-   "Este es el Jawás Kobra, de Rasasi."
+   "Este es el Hawás Kobra, de Rasasi."
   ],
   [
    "notas",
@@ -186,5 +186,7 @@
    "Pídelo en decant, en ese ene Decants. Y síguenos."
   ]
  ],
- "salida_sin_voz": "hawas_kobra_sin_voz.mp4"
+ "salida_sin_voz": "hawas_kobra_sin_voz.mp4",
+ "motor": "elevenlabs",
+ "voz_id": "pNInz6obpgDQGcFmaJgB"
 }
