@@ -5,7 +5,7 @@
  "foto": "frasco.png",
  "dupe_foto": "dupe.png",
  "paleta": "esmeralda",
- "gancho": "¿LUJO POR MENOS?",
+ "gancho": "MIRA ESTO ANTES DE COMPRAR EL HAWAS KOBRA",
  "dupe_txt": "ES DUPE DE ESTE",
  "notas": [
   [
@@ -142,7 +142,7 @@
  "escenas": [
   [
    "hook",
-   "¿Huele a perfume de lujo por mucho menos? Míralo.",
+   "Mira este video antes de comprar el Hawas Kobra.",
    "¿Huele a perfume de lujo... por mucho menos? Míralo."
   ],
   [
@@ -185,5 +185,6 @@
    "Pídelo en decant en SN Decants y síguenos.",
    "Pídelo en decant, en ese ene Decants. Y síguenos."
   ]
- ]
+ ],
+ "salida_sin_voz": "hawas_kobra_sin_voz.mp4"
 }

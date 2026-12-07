@@ -112,7 +112,8 @@ def sc_hook(im,d,t,dur):
     r=200+30*math.sin(t*5)
     for k in range(3): rr=r+k*70+((t*120)%70); d.ellipse([540-rr,900-rr,540+rr,900+rr],outline=tuple(int(c*(0.7-k*0.2)) for c in G),width=4)
     bottle(im,540,930,1.0+0.03*math.sin(t*4),0,t,rot=3*math.sin(t*3))
-    a=back(t/0.5); pill(d,540,lerp(150,380,a),C.get("gancho","¿HUELE A CARO?"),FB(64),(15,15,20),G)
+    a=back(t/0.5); ls=textwrap.wrap(C.get("gancho","¿HUELE A CARO?"),24)
+    for j,l in enumerate(ls): pill(d,540,lerp(150,290,a)+j*100,l,FB(56),(15,15,20),G)
 def sc_reveal(im,d,t,dur):
     if t<0.35: d.rectangle([0,0,W,H],fill=(255,245,220)); return
     bottle(im,540,930,lerp(1.25,1.0,ease((t-0.35)/0.5)),1,t)
