@@ -1,0 +1,35 @@
+<div class="announcement" data-announcement data-speed="{{ section.settings.speed | times: 1000 }}" {{ section.shopify_attributes }}>
+  <div class="page-width announcement__inner">
+    {%- for block in section.blocks -%}
+      <div class="announcement__item{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}>
+        {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{%- endif -%}
+        <span class="announcement__dot"></span>
+        <span>{{ block.settings.text }}</span>
+        <span class="announcement__dot"></span>
+        {%- if block.settings.link != blank -%}</a>{%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Barra de promociones",
+  "class": "section-announcement",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "range", "id": "speed", "label": "Cambiar mensaje cada", "min": 3, "max": 10, "step": 1, "unit": "s", "default": 5 }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Mensaje",
+      "settings": [
+        { "type": "inline_richtext", "id": "text", "label": "Texto", "default": "<strong>[Tu promoción]</strong> — edita este mensaje", "info": "Usa negrita para resaltar en dorado." },
+        { "type": "url", "id": "link", "label": "Enlace" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Barra de promociones", "blocks": [{ "type": "message" }] }]
+}
+{% endschema %}

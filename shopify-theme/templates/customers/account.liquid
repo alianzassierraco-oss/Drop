@@ -1,0 +1,13 @@
+<div class="page-hero"><div class="page-width"><h1>{{ 'customer.account' | t }}</h1></div></div>
+<section class="section"><div class="page-width">
+<p style="text-align:right"><a class="link-underline" href="{{ routes.account_logout_url }}">{{ 'customer.logout' | t }}</a></p>
+<h2 style="font-size:34px;margin-bottom:20px">{{ 'customer.orders' | t }}</h2>
+{%- paginate customer.orders by 20 -%}
+{%- if customer.orders.size > 0 -%}
+<table class="table"><thead><tr><th>{{ 'customer.order' | t }}</th><th>{{ 'customer.date' | t }}</th><th>{{ 'customer.status' | t }}</th><th>{{ 'customer.total' | t }}</th></tr></thead><tbody>
+{%- for order in customer.orders -%}<tr><td><a class="text-gold" href="{{ order.customer_url }}">{{ order.name }}</a></td><td>{{ order.created_at | date: format: 'date' }}</td><td>{{ order.fulfillment_status_label }}</td><td>{{ order.total_price | money }}</td></tr>{%- endfor -%}
+</tbody></table>
+{%- else -%}<p>{{ 'customer.no_orders' | t }}</p>{%- endif -%}
+{%- endpaginate -%}
+<p style="margin-top:40px"><a class="link-underline" href="{{ routes.account_addresses_url }}">{{ 'customer.addresses' | t }} ({{ customer.addresses_count }})</a></p>
+</div></section>

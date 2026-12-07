@@ -1,0 +1,38 @@
+<section class="section cta-banner">
+  {%- if section.settings.image != blank -%}
+    <div class="cta-banner__media">{{ section.settings.image | image_url: width: 2000 | image_tag: loading: 'lazy', widths: '800, 1200, 1600, 2000', sizes: '100vw', alt: '' }}</div>
+  {%- endif -%}
+  <div class="cta-banner__glow"></div>
+  <div class="page-width">
+    <div class="cta-banner__inner" data-reveal>
+      {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2>{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}<div>{{ section.settings.text }}</div>{%- endif -%}
+      <div class="hero__ctas" style="justify-content:center">
+        {%- if section.settings.button_label != blank -%}
+          <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="btn btn--gold btn--lg">{{ section.settings.button_label }} {% render 'icon', name: 'arrow' %}</a>
+        {%- endif -%}
+        {%- assign wa = settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' -%}
+        {%- if section.settings.show_wa and wa != blank -%}
+          <a href="https://wa.me/{{ wa }}?text={{ settings.whatsapp_message | url_encode }}" class="btn btn--outline btn--lg" target="_blank" rel="noopener">{% render 'icon', name: 'whatsapp' %} Asesoría por WhatsApp</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Llamado a la acción",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Imagen de fondo" },
+    { "type": "text", "id": "eyebrow", "label": "Texto superior", "default": "Tu próxima fragancia" },
+    { "type": "inline_richtext", "id": "heading", "label": "Título", "default": "Deja una huella <em>inolvidable</em>" },
+    { "type": "richtext", "id": "text", "label": "Texto", "default": "<p>¿No sabes cuál elegir? Escríbenos y te ayudamos a encontrar el aroma ideal.</p>" },
+    { "type": "text", "id": "button_label", "label": "Botón", "default": "Comprar ahora" },
+    { "type": "url", "id": "button_link", "label": "Enlace" },
+    { "type": "checkbox", "id": "show_wa", "label": "Mostrar botón de WhatsApp", "default": true }
+  ],
+  "presets": [{ "name": "Llamado a la acción" }]
+}
+{% endschema %}

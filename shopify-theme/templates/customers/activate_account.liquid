@@ -1,0 +1,9 @@
+<div class="page-hero"><div class="page-width"><h1>{{ 'customer.activate' | t }}</h1></div></div>
+<section class="section"><div class="page-width">
+{%- form 'activate_customer_password', class: 'form' -%}
+  {{ form.errors | default_errors }}
+  <div class="field"><label for="ap">{{ 'customer.password' | t }}</label><input id="ap" type="password" name="customer[password]" autocomplete="new-password" required></div>
+  <div class="field"><label for="apc">{{ 'customer.password' | t }} (confirmar)</label><input id="apc" type="password" name="customer[password_confirmation]" autocomplete="new-password" required></div>
+  <button class="btn btn--gold btn--block">{{ 'customer.activate' | t }}</button>
+{%- endform -%}
+</div></section>

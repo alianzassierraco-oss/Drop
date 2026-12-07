@@ -1,0 +1,32 @@
+{%- comment -%}
+  Parámetros: product (o variant), size ('lg'), show_save (bool)
+  Solo muestra el precio anterior si existe un "precio de comparación" real en Shopify.
+{%- endcomment -%}
+{%- liquid
+  if variant != blank
+    assign p = variant.price
+    assign cp = variant.compare_at_price
+    assign varies = false
+  else
+    assign p = product.price
+    assign cp = product.compare_at_price
+    assign varies = product.price_varies
+  endif
+  assign on_sale = false
+  if cp > p
+    assign on_sale = true
+  endif
+-%}
+<div class="price{% if on_sale %} price--sale{% endif %}{% if size == 'lg' %} price--lg{% endif %}">
+  <span class="price__current">
+    <span class="visually-hidden">{% if on_sale %}{{ 'products.sale_price' | t }}{% else %}{{ 'products.regular_price' | t }}{% endif %}</span>
+    {%- if varies -%}{%- assign pm = p | money -%}{{ 'products.from' | t: price: pm }}{%- else -%}{{ p | money }}{%- endif -%}
+  </span>
+  {%- if on_sale -%}
+    <s class="price__compare"><span class="visually-hidden">{{ 'products.regular_price' | t }}</span>{{ cp | money }}</s>
+    {%- if show_save -%}
+      {%- assign pct = cp | minus: p | times: 100 | divided_by: cp | floor -%}
+      <span class="price__save">-{{ pct }}%</span>
+    {%- endif -%}
+  {%- endif -%}
+</div>

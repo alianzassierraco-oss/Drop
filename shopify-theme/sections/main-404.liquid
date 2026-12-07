@@ -1,0 +1,11 @@
+<div class="page-hero" style="padding:clamp(90px,14vw,180px) 0">
+  <div class="page-width">
+    <span class="eyebrow" style="justify-content:center">404</span>
+    <h1>{{ '404.title' | t }}</h1>
+    <p>{{ '404.text' | t }}</p>
+    <p style="margin-top:30px"><a href="{{ routes.all_products_collection_url }}" class="btn btn--gold">{{ 'cart.continue' | t }}</a></p>
+  </div>
+</div>
+{% schema %}
+{ "name": "404", "settings": [] }
+{% endschema %}

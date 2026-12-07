@@ -1,0 +1,54 @@
+{%- comment -%}
+  Tarjeta de producto. Parámetros: product, index, show_desc (bool), filter_tags (string)
+{%- endcomment -%}
+{%- liquid
+  assign img1 = product.featured_media
+  assign img2 = product.media[1]
+  assign first_variant = product.selected_or_first_available_variant
+  assign single = false
+  if product.has_only_default_variant
+    assign single = true
+  endif
+  assign delay = index | modulo: 4 | times: 0.08
+-%}
+<article class="product-card" data-reveal style="--d: {{ delay }}s"{% if filter_tags != blank %} data-filter-tags="{{ filter_tags | escape }}"{% endif %}>
+  <a href="{{ product.url }}" class="product-card__media" aria-label="{{ product.title | escape }}">
+    {%- if img1 -%}
+      {{ img1 | image_url: width: 900 | image_tag: class: 'img-1', loading: 'lazy', widths: '300, 450, 600, 900', sizes: '(min-width: 1100px) 25vw, (min-width: 750px) 33vw, 50vw', alt: product.title }}
+      {%- if img2 and img2.media_type == 'image' -%}
+        {{ img2 | image_url: width: 900 | image_tag: class: 'img-2', loading: 'lazy', widths: '300, 450, 600, 900', sizes: '(min-width: 1100px) 25vw, (min-width: 750px) 33vw, 50vw', alt: '' }}
+      {%- endif -%}
+    {%- else -%}
+      <span class="placeholder-media">{% render 'placeholder-bottle', id: product.id %}</span>
+    {%- endif -%}
+  </a>
+  {% render 'badges', product: product %}
+  <div class="product-card__quick">
+    {%- if single and product.available -%}
+      {%- form 'product', product, data-ajax-cart: '' -%}
+        <input type="hidden" name="id" value="{{ first_variant.id }}">
+        <button type="submit" class="btn btn--dark btn--block btn--sm"><span class="btn__label">{{ 'products.add_to_cart' | t }}</span><span class="spinner"></span></button>
+      {%- endform -%}
+    {%- elsif product.available -%}
+      <a href="{{ product.url }}" class="btn btn--dark btn--block btn--sm">{{ 'products.choose_options' | t }}</a>
+    {%- endif -%}
+  </div>
+  <div class="product-card__info">
+    {%- if settings.card_show_vendor and product.vendor != blank -%}<span class="product-card__vendor">{{ product.vendor }}</span>{%- endif -%}
+    <h3 class="product-card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    {%- if show_desc and product.description != blank -%}
+      <p class="product-card__desc">{{ product.description | strip_html | truncatewords: 18 }}</p>
+    {%- endif -%}
+    <div class="product-card__price">{% render 'price', product: product %}</div>
+    <div class="product-card__cta">
+      {%- if single and product.available -%}
+        {%- form 'product', product, data-ajax-cart: '' -%}
+          <input type="hidden" name="id" value="{{ first_variant.id }}">
+          <button type="submit" class="btn btn--gold"><span class="btn__label">{{ 'products.add_to_cart' | t }}</span><span class="spinner"></span></button>
+        {%- endform -%}
+      {%- else -%}
+        <a href="{{ product.url }}" class="btn btn--gold">{% if product.available %}{{ 'products.buy_now' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif %}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</article>

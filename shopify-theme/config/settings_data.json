@@ -1,0 +1,11 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "enable_animations": true,
+      "whatsapp_float": true,
+      "whatsapp_product": true,
+      "free_shipping_threshold": 0
+    }
+  }
+}

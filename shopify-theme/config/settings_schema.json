@@ -1,0 +1,244 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Maison Or",
+    "theme_version": "1.0.0",
+    "theme_author": "Tienda",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/"
+  },
+  {
+    "name": "Marca",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo",
+        "info": "Recomendado: PNG con fondo transparente. Si lo dejas vacío se muestra el nombre de la tienda."
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Ancho del logo",
+        "min": 30,
+        "max": 200,
+        "step": 2,
+        "unit": "px",
+        "default": 54
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      },
+      {
+        "type": "image_picker",
+        "id": "share_image",
+        "label": "Imagen para redes sociales",
+        "info": "Se usa al compartir la tienda en WhatsApp, Facebook, etc."
+      }
+    ]
+  },
+  {
+    "name": "Colores",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_black",
+        "label": "Negro",
+        "default": "#0B0B0B"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Negro secundario",
+        "default": "#161616"
+      },
+      {
+        "type": "color",
+        "id": "color_white",
+        "label": "Blanco",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_cream",
+        "label": "Blanco cálido",
+        "default": "#F7F4EE"
+      },
+      {
+        "type": "color",
+        "id": "color_gold",
+        "label": "Dorado",
+        "default": "#C9A44C"
+      },
+      {
+        "type": "color",
+        "id": "color_gold_light",
+        "label": "Dorado claro",
+        "default": "#E8CF8A"
+      },
+      {
+        "type": "color",
+        "id": "color_gold_dark",
+        "label": "Dorado oscuro",
+        "default": "#9C7A2E"
+      }
+    ]
+  },
+  {
+    "name": "Estilo",
+    "settings": [
+      {
+        "type": "range",
+        "id": "card_radius",
+        "label": "Redondeo de tarjetas",
+        "min": 0,
+        "max": 24,
+        "step": 2,
+        "unit": "px",
+        "default": 4
+      },
+      {
+        "type": "range",
+        "id": "button_radius",
+        "label": "Redondeo de botones",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "default": 2
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_animations",
+        "label": "Animaciones al desplazarse",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Etiquetas de productos",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Las etiquetas se muestran automáticamente según los tags del producto en Shopify. Agrega a un producto el tag indicado para que aparezca la etiqueta. Nunca se muestran si no las asignas."
+      },
+      {
+        "type": "text",
+        "id": "badge_tag_bestseller",
+        "label": "Tag para \"MÁS VENDIDO\"",
+        "default": "mas-vendido"
+      },
+      {
+        "type": "text",
+        "id": "badge_tag_special",
+        "label": "Tag para \"OFERTA ESPECIAL\"",
+        "default": "oferta-especial"
+      },
+      {
+        "type": "text",
+        "id": "badge_tag_low",
+        "label": "Tag para \"ÚLTIMAS UNIDADES\"",
+        "default": "ultimas-unidades"
+      },
+      {
+        "type": "text",
+        "id": "badge_tag_2x1",
+        "label": "Tag para \"2x1\"",
+        "default": "2x1"
+      },
+      {
+        "type": "checkbox",
+        "id": "badge_auto_sale",
+        "label": "Mostrar % de descuento cuando el producto tiene precio anterior",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_vendor",
+        "label": "Mostrar marca (proveedor) en las tarjetas",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "WhatsApp",
+    "settings": [
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "Número de WhatsApp",
+        "info": "Con código de país, solo números. Ej: 573001234567. Si está vacío, el botón no se muestra."
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_message",
+        "label": "Mensaje predeterminado",
+        "default": "Hola, quiero información sobre sus perfumes."
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_cta",
+        "label": "Texto del botón flotante",
+        "default": "¿Te ayudamos?"
+      },
+      {
+        "type": "checkbox",
+        "id": "whatsapp_float",
+        "label": "Mostrar botón flotante",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "whatsapp_product",
+        "label": "Mostrar \"Pedir por WhatsApp\" en la página de producto",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Carrito",
+    "settings": [
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Monto para envío gratis",
+        "info": "En la moneda de tu tienda, sin decimales. Deja 0 si no ofreces envío gratis: la barra de progreso no se mostrará."
+      },
+      {
+        "type": "text",
+        "id": "cart_note_text",
+        "label": "Texto bajo el botón de pago",
+        "default": "Impuestos y envío calculados al finalizar la compra."
+      }
+    ]
+  },
+  {
+    "name": "Redes sociales",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram",
+        "info": "https://instagram.com/tu-cuenta"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "TikTok",
+        "info": "https://tiktok.com/@tu-cuenta"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "Facebook"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube",
+        "label": "YouTube"
+      }
+    ]
+  }
+]

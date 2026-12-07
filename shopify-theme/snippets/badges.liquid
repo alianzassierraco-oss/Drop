@@ -1,0 +1,32 @@
+{%- comment -%}
+  Etiquetas automáticas según los tags del producto.
+  Parámetros: product, extra (texto de etiqueta manual opcional), extra_style
+{%- endcomment -%}
+{%- liquid
+  assign tags = product.tags | join: '|' | downcase | split: '|'
+  assign t_best = settings.badge_tag_bestseller | downcase | strip
+  assign t_special = settings.badge_tag_special | downcase | strip
+  assign t_low = settings.badge_tag_low | downcase | strip
+  assign t_2x1 = settings.badge_tag_2x1 | downcase | strip
+  assign has_sale = false
+  if product.compare_at_price > product.price
+    assign has_sale = true
+  endif
+-%}
+<div class="badges">
+  {%- if extra != blank -%}
+    <span class="badge badge--{{ extra_style | default: 'gold' }}">{{ extra }}</span>
+  {%- endif -%}
+  {%- if product != blank -%}
+    {%- if t_2x1 != blank and tags contains t_2x1 -%}<span class="badge badge--gold">{{ 'badges.two_for_one' | t }}</span>{%- endif -%}
+    {%- if t_best != blank and tags contains t_best -%}<span class="badge badge--gold">{{ 'badges.bestseller' | t }}</span>{%- endif -%}
+    {%- if t_special != blank and tags contains t_special -%}<span class="badge">{{ 'badges.special' | t }}</span>{%- endif -%}
+    {%- if t_low != blank and tags contains t_low -%}<span class="badge badge--white badge--pulse">{{ 'badges.low' | t }}</span>{%- endif -%}
+    {%- if product.available == false -%}
+      <span class="badge badge--white">{{ 'products.sold_out' | t }}</span>
+    {%- elsif has_sale and settings.badge_auto_sale -%}
+      {%- assign pct = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price | floor -%}
+      <span class="badge badge--outline">-{{ pct }}%</span>
+    {%- endif -%}
+  {%- endif -%}
+</div>

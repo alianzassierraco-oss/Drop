@@ -1,0 +1,104 @@
+{
+  "general": {
+    "page": "Página {{ page }}",
+    "menu": "Menú",
+    "close": "Cerrar",
+    "search": "Buscar",
+    "view_all": "Ver todo",
+    "home": "Inicio"
+  },
+  "accessibility": {
+    "skip_to_content": "Ir al contenido",
+    "cart_count": "Productos en el carrito",
+    "previous": "Anterior",
+    "next": "Siguiente"
+  },
+  "products": {
+    "add_to_cart": "Agregar al carrito",
+    "buy_now": "Comprar ahora",
+    "sold_out": "Agotado",
+    "unavailable": "No disponible",
+    "regular_price": "Precio habitual",
+    "sale_price": "Precio promocional",
+    "from": "Desde {{ price }}",
+    "save": "Ahorras {{ amount }}",
+    "off": "-{{ percent }}%",
+    "quantity": "Cantidad",
+    "choose_options": "Ver opciones",
+    "whatsapp_order": "Pedir por WhatsApp",
+    "whatsapp_text": "Hola, quiero pedir: {{ title }}",
+    "description": "Descripción",
+    "view": "Ver producto"
+  },
+  "badges": {
+    "bestseller": "Más vendido",
+    "special": "Oferta especial",
+    "low": "Últimas unidades",
+    "two_for_one": "2x1",
+    "sale": "Oferta"
+  },
+  "cart": {
+    "title": "Tu carrito",
+    "empty": "Tu carrito está vacío",
+    "continue": "Seguir comprando",
+    "checkout": "Finalizar compra",
+    "subtotal": "Subtotal",
+    "remove": "Eliminar",
+    "added": "Agregado al carrito",
+    "error": "No se pudo agregar. Inténtalo de nuevo.",
+    "view_cart": "Ver carrito",
+    "free_shipping_remaining": "Te faltan {{ amount }} para el envío gratis",
+    "free_shipping_unlocked": "¡Tienes envío gratis!",
+    "discounts": "Descuentos",
+    "note": "Nota para el pedido"
+  },
+  "collections": {
+    "empty": "Aún no hay productos en esta colección.",
+    "sort_by": "Ordenar por",
+    "results": "{{ count }} productos",
+    "all": "Todos"
+  },
+  "search": {
+    "title": "Buscar",
+    "placeholder": "Buscar perfumes…",
+    "results_for": "Resultados para “{{ terms }}”",
+    "no_results": "No encontramos resultados para “{{ terms }}”."
+  },
+  "footer": {
+    "newsletter_success": "¡Gracias por suscribirte!",
+    "email": "Correo electrónico",
+    "subscribe": "Suscribirme",
+    "payment_methods": "Medios de pago",
+    "rights": "Todos los derechos reservados."
+  },
+  "404": {
+    "title": "Página no encontrada",
+    "text": "La página que buscas no existe o fue movida."
+  },
+  "customer": {
+    "login": "Iniciar sesión",
+    "register": "Crear cuenta",
+    "logout": "Cerrar sesión",
+    "account": "Mi cuenta",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "first_name": "Nombre",
+    "last_name": "Apellido",
+    "forgot": "¿Olvidaste tu contraseña?",
+    "reset": "Restablecer contraseña",
+    "orders": "Mis pedidos",
+    "no_orders": "Aún no has realizado pedidos.",
+    "order": "Pedido",
+    "date": "Fecha",
+    "total": "Total",
+    "status": "Estado",
+    "addresses": "Direcciones",
+    "submit": "Enviar",
+    "activate": "Activar cuenta"
+  },
+  "password": {
+    "title": "Muy pronto",
+    "enter": "Entrar con contraseña",
+    "password": "Contraseña"
+  }
+}

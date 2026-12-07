@@ -1,0 +1,83 @@
+{%- assign menu = linklists[section.settings.menu] -%}
+<div class="header-wrap">
+  <header class="header" {{ section.shopify_attributes }}>
+    <div class="page-width header__inner">
+      <div class="header__left">
+        <button class="icon-btn header__burger" type="button" data-open-nav aria-label="{{ 'general.menu' | t }}">{% render 'icon', name: 'menu' %}</button>
+        <nav class="header__nav" aria-label="Principal">
+          {%- for link in menu.links -%}
+            <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+          {%- endfor -%}
+        </nav>
+      </div>
+
+      {%- if template.name == 'index' -%}<h1 class="header__brand">{%- else -%}<div class="header__brand">{%- endif -%}
+        <a href="{{ routes.root_url }}" class="header__logo" style="--logo-w: {{ settings.logo_width }}px">
+          {%- if settings.logo != blank -%}
+            {{ settings.logo | image_url: width: 400 | image_tag: alt: shop.name, loading: 'eager', widths: '100, 200, 400' }}
+            {%- if section.settings.show_name -%}<span class="header__logo-text">{{ shop.name }}</span>{%- endif -%}
+          {%- else -%}
+            <span class="header__logo-text">{{ shop.name }}</span>
+          {%- endif -%}
+        </a>
+      {%- if template.name == 'index' -%}</h1>{%- else -%}</div>{%- endif -%}
+
+      <div class="header__icons">
+        <button class="icon-btn" type="button" data-toggle-search aria-expanded="false" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</button>
+        {%- if shop.customer_accounts_enabled and section.settings.show_account -%}
+          <a class="icon-btn" href="{{ routes.account_url }}" aria-label="{{ 'customer.account' | t }}">{% render 'icon', name: 'user' %}</a>
+        {%- endif -%}
+        <a class="icon-btn" href="{{ routes.cart_url }}" data-open-cart aria-label="{{ 'cart.title' | t }}">
+          {% render 'icon', name: 'bag' %}
+          <span class="cart-count" data-cart-count data-count="{{ cart.item_count }}" aria-label="{{ 'accessibility.cart_count' | t }}">{{ cart.item_count }}</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="search-bar" data-search-bar>
+    <div class="page-width">
+      <form action="{{ routes.search_url }}" method="get" role="search">
+        <input type="search" name="q" placeholder="{{ 'search.placeholder' | t }}" aria-label="{{ 'general.search' | t }}">
+        <input type="hidden" name="type" value="product">
+        <button class="btn btn--gold" type="submit">{{ 'general.search' | t }}</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="mobile-nav" data-mobile-nav aria-hidden="true">
+  <div class="mobile-nav__overlay" data-close-nav></div>
+  <div class="mobile-nav__panel" role="dialog" aria-modal="true" aria-label="{{ 'general.menu' | t }}">
+    <div class="mobile-nav__top">
+      <span class="eyebrow">{{ 'general.menu' | t }}</span>
+      <button class="icon-btn" type="button" data-close-nav aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <nav class="mobile-nav__links">
+      {%- for link in menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+    </nav>
+    <div class="mobile-nav__foot">
+      {%- if section.settings.mobile_cta_label != blank -%}
+        <a href="{{ section.settings.mobile_cta_link | default: routes.all_products_collection_url }}" class="btn btn--gold btn--block">{{ section.settings.mobile_cta_label }}</a>
+      {%- endif -%}
+      {%- assign wa = settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' -%}
+      {%- if wa != blank -%}
+        <a href="https://wa.me/{{ wa }}?text={{ settings.whatsapp_message | url_encode }}" class="btn btn--outline btn--block" target="_blank" rel="noopener">{% render 'icon', name: 'whatsapp' %} WhatsApp</a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Encabezado",
+  "class": "section-header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menú", "default": "main-menu" },
+    { "type": "checkbox", "id": "show_name", "label": "Mostrar nombre de la tienda junto al logo", "default": false },
+    { "type": "checkbox", "id": "show_account", "label": "Mostrar icono de cuenta", "default": false },
+    { "type": "text", "id": "mobile_cta_label", "label": "Botón en menú móvil", "default": "Ver perfumes" },
+    { "type": "url", "id": "mobile_cta_link", "label": "Enlace del botón" }
+  ]
+}
+{% endschema %}

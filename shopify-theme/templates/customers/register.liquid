@@ -1,0 +1,11 @@
+<div class="page-hero"><div class="page-width"><h1>{{ 'customer.register' | t }}</h1></div></div>
+<section class="section"><div class="page-width">
+{%- form 'create_customer', class: 'form' -%}
+  {{ form.errors | default_errors }}
+  <div class="field"><label for="rf">{{ 'customer.first_name' | t }}</label><input id="rf" type="text" name="customer[first_name]" autocomplete="given-name"></div>
+  <div class="field"><label for="rl">{{ 'customer.last_name' | t }}</label><input id="rl" type="text" name="customer[last_name]" autocomplete="family-name"></div>
+  <div class="field"><label for="rem">{{ 'customer.email' | t }}</label><input id="rem" type="email" name="customer[email]" autocomplete="email" required></div>
+  <div class="field"><label for="rp">{{ 'customer.password' | t }}</label><input id="rp" type="password" name="customer[password]" autocomplete="new-password" required></div>
+  <button class="btn btn--gold btn--block">{{ 'customer.register' | t }}</button>
+{%- endform -%}
+</div></section>

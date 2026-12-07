@@ -1,0 +1,20 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ shop.name }} — Tarjeta de regalo</title>
+  {{ 'sn.css' | asset_url | stylesheet_tag }}
+  {{ content_for_header }}
+</head>
+<body class="scheme-dark" style="min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px">
+  <div>
+    <span class="eyebrow" style="justify-content:center">{{ shop.name }}</span>
+    <h1 style="font-size:48px;margin:16px 0">{{ gift_card.initial_value | money }}</h1>
+    {%- if gift_card.balance != gift_card.initial_value -%}<p>Saldo: {{ gift_card.balance | money }}</p>{%- endif -%}
+    <p style="font-size:22px;letter-spacing:.2em;border:1px dashed #C9A44C;padding:16px 24px;display:inline-block">{{ gift_card.code | format_code }}</p>
+    {%- if gift_card.expired -%}<p>Expirada</p>{%- elsif gift_card.expires_on -%}<p>Vence el {{ gift_card.expires_on | date: format: 'date' }}</p>{%- endif -%}
+    <p style="margin-top:28px"><a href="{{ shop.url }}" class="btn btn--gold">Ir a la tienda</a></p>
+  </div>
+</body>
+</html>

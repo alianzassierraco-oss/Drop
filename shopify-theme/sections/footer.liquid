@@ -1,0 +1,121 @@
+{%- assign wa = settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' -%}
+<footer class="footer">
+  <div class="page-width">
+    <div class="footer__top">
+      <div class="footer__brand" data-reveal>
+        {%- if settings.logo != blank -%}
+          <a href="{{ routes.root_url }}" style="--logo-w: {{ section.settings.logo_width }}px">{{ settings.logo | image_url: width: 300 | image_tag: alt: shop.name, loading: 'lazy' }}</a>
+        {%- endif -%}
+        <span class="footer__brand-name">{{ shop.name }}</span>
+        {%- if section.settings.about != blank -%}<div>{{ section.settings.about }}</div>{%- endif -%}
+        <div class="social">
+          {%- if settings.social_instagram != blank -%}<a href="{{ settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{% render 'icon', name: 'instagram' %}</a>{%- endif -%}
+          {%- if settings.social_tiktok != blank -%}<a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener" aria-label="TikTok">{% render 'icon', name: 'tiktok' %}</a>{%- endif -%}
+          {%- if settings.social_facebook != blank -%}<a href="{{ settings.social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook">{% render 'icon', name: 'facebook' %}</a>{%- endif -%}
+          {%- if settings.social_youtube != blank -%}<a href="{{ settings.social_youtube }}" target="_blank" rel="noopener" aria-label="YouTube">{% render 'icon', name: 'youtube' %}</a>{%- endif -%}
+          {%- if wa != blank -%}<a href="https://wa.me/{{ wa }}" target="_blank" rel="noopener" aria-label="WhatsApp">{% render 'icon', name: 'whatsapp' %}</a>{%- endif -%}
+        </div>
+      </div>
+
+      <div data-reveal style="--d:.08s">
+        <h4>{{ section.settings.menu_title }}</h4>
+        <ul>
+          {%- for link in linklists[section.settings.menu].links -%}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {%- else -%}
+            <li><a href="{{ routes.all_products_collection_url }}">Catálogo</a></li>
+            <li><a href="{{ routes.root_url }}#promociones">Promociones</a></li>
+            <li><a href="{{ routes.root_url }}#combos">Combos</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      <div data-reveal style="--d:.16s">
+        <h4>{{ section.settings.policies_title }}</h4>
+        <ul>
+          {%- if shop.shipping_policy -%}<li><a href="{{ shop.shipping_policy.url }}">Política de envíos</a></li>{%- endif -%}
+          {%- if section.settings.exchanges_link != blank -%}<li><a href="{{ section.settings.exchanges_link }}">Cambios</a></li>{%- endif -%}
+          {%- if shop.refund_policy -%}<li><a href="{{ shop.refund_policy.url }}">Cambios y devoluciones</a></li>{%- endif -%}
+          {%- if shop.privacy_policy -%}<li><a href="{{ shop.privacy_policy.url }}">Política de privacidad</a></li>{%- endif -%}
+          {%- if shop.terms_of_service -%}<li><a href="{{ shop.terms_of_service.url }}">Términos y condiciones</a></li>{%- endif -%}
+          {%- for link in linklists[section.settings.policies_menu].links -%}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {%- endfor -%}
+          {%- unless shop.shipping_policy or shop.refund_policy or shop.privacy_policy -%}
+            {%- if request.design_mode -%}<li><span class="editable-hint">Crea tus políticas en Configuración › Políticas</span></li>{%- endif -%}
+          {%- endunless -%}
+        </ul>
+      </div>
+
+      <div data-reveal style="--d:.24s">
+        <h4>{{ section.settings.contact_title }}</h4>
+        <ul class="footer__contact">
+          {%- if wa != blank -%}<li>{% render 'icon', name: 'whatsapp' %}<a href="https://wa.me/{{ wa }}" target="_blank" rel="noopener">{{ section.settings.whatsapp_display | default: settings.whatsapp_number }}</a></li>{%- endif -%}
+          {%- if section.settings.email != blank -%}<li>{% render 'icon', name: 'mail' %}<a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a></li>{%- endif -%}
+          {%- if section.settings.phone != blank -%}<li>{% render 'icon', name: 'phone' %}<span>{{ section.settings.phone }}</span></li>{%- endif -%}
+          {%- if section.settings.address != blank -%}<li>{% render 'icon', name: 'pin' %}<span>{{ section.settings.address }}</span></li>{%- endif -%}
+          {%- if section.settings.hours != blank -%}<li>{% render 'icon', name: 'clock' %}<span>{{ section.settings.hours }}</span></li>{%- endif -%}
+          {%- if wa == blank and section.settings.email == blank and section.settings.phone == blank and request.design_mode -%}
+            <li><span class="editable-hint">Agrega tus datos de contacto</span></li>
+          {%- endif -%}
+        </ul>
+      </div>
+    </div>
+
+    {%- if section.settings.show_newsletter -%}
+      <div class="footer__newsletter">
+        <h3>{{ section.settings.newsletter_title }}</h3>
+        {%- form 'customer', id: 'footer-newsletter', class: 'newsletter-form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          {%- if form.posted_successfully? -%}
+            <p class="text-gold" style="padding:14px 0;margin:0">{{ 'footer.newsletter_success' | t }}</p>
+          {%- else -%}
+            <input type="email" name="contact[email]" required placeholder="{{ 'footer.email' | t }}" aria-label="{{ 'footer.email' | t }}" autocomplete="email">
+            <button type="submit">{{ 'footer.subscribe' | t }}</button>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+
+    <div class="footer__bottom">
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ 'footer.rights' | t }}</span>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+        {%- if section.settings.show_payment_icons -%}
+          <div class="payment-icons" aria-label="{{ 'footer.payment_methods' | t }}">
+            {%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag }}{%- endfor -%}
+          </div>
+        {%- endif -%}
+        {%- if section.settings.payment_text != blank -%}
+          {%- assign methods = section.settings.payment_text | split: ',' -%}
+          <div class="payment-text">{% for m in methods %}<span>{{ m | strip }}</span>{% endfor %}</div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Pie de página",
+  "settings": [
+    { "type": "range", "id": "logo_width", "label": "Ancho del logo", "min": 40, "max": 160, "step": 2, "unit": "px", "default": 70 },
+    { "type": "richtext", "id": "about", "label": "Texto de la marca", "default": "<p>[Describe tu marca en una o dos frases.]</p>" },
+    { "type": "text", "id": "menu_title", "label": "Título columna 1", "default": "Tienda" },
+    { "type": "link_list", "id": "menu", "label": "Menú columna 1", "default": "footer" },
+    { "type": "text", "id": "policies_title", "label": "Título columna 2", "default": "Información" },
+    { "type": "paragraph", "content": "Las políticas de envío, devoluciones, privacidad y términos se muestran automáticamente si las creas en Configuración › Políticas." },
+    { "type": "url", "id": "exchanges_link", "label": "Página de política de cambios (opcional)" },
+    { "type": "link_list", "id": "policies_menu", "label": "Enlaces adicionales" },
+    { "type": "text", "id": "contact_title", "label": "Título columna 3", "default": "Atención al cliente" },
+    { "type": "text", "id": "whatsapp_display", "label": "WhatsApp (como se muestra)", "info": "El número se configura en Ajustes del tema › WhatsApp." },
+    { "type": "text", "id": "email", "label": "Correo" },
+    { "type": "text", "id": "phone", "label": "Teléfono" },
+    { "type": "text", "id": "address", "label": "Ciudad / dirección" },
+    { "type": "text", "id": "hours", "label": "Horario de atención" },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Mostrar suscripción", "default": true },
+    { "type": "text", "id": "newsletter_title", "label": "Título de suscripción", "default": "Recibe nuestras promociones primero" },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Mostrar iconos de pago de Shopify", "default": true },
+    { "type": "text", "id": "payment_text", "label": "Otros medios de pago", "info": "Separados por comas. Ej: Transferencia, Pago contra entrega. Solo los que realmente aceptas." }
+  ]
+}
+{% endschema %}

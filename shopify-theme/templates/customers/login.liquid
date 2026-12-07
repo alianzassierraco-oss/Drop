@@ -1,0 +1,19 @@
+<div class="page-hero"><div class="page-width"><h1>{{ 'customer.login' | t }}</h1></div></div>
+<section class="section"><div class="page-width">
+{%- form 'customer_login', class: 'form' -%}
+  {{ form.errors | default_errors }}
+  <div class="field"><label for="le">{{ 'customer.email' | t }}</label><input id="le" type="email" name="customer[email]" autocomplete="email" required></div>
+  <div class="field"><label for="lp">{{ 'customer.password' | t }}</label><input id="lp" type="password" name="customer[password]" autocomplete="current-password" required></div>
+  <button class="btn btn--gold btn--block">{{ 'customer.login' | t }}</button>
+  <a href="#recover" class="remove-link" style="text-align:center">{{ 'customer.forgot' | t }}</a>
+  <a href="{{ routes.account_register_url }}" class="btn btn--outline btn--block">{{ 'customer.register' | t }}</a>
+{%- endform -%}
+<div id="recover" style="margin-top:60px">
+{%- form 'recover_customer_password', class: 'form' -%}
+  {%- if form.posted_successfully? -%}<p>Te enviamos un correo para restablecer tu contraseña.</p>{%- endif -%}
+  {{ form.errors | default_errors }}
+  <div class="field"><label for="re">{{ 'customer.reset' | t }}</label><input id="re" type="email" name="email" placeholder="{{ 'customer.email' | t }}" required></div>
+  <button class="btn btn--dark btn--block">{{ 'customer.submit' | t }}</button>
+{%- endform -%}
+</div>
+</div></section>

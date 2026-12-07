@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "a1": { "type": "assurance", "settings": { "icon": "lock", "text": "Pago seguro" } },
+        "a2": { "type": "assurance", "settings": { "icon": "truck", "text": "Envíos" } },
+        "a3": { "type": "assurance", "settings": { "icon": "chat", "text": "Atención personalizada" } },
+        "c1": { "type": "collapsible", "settings": { "heading": "Notas olfativas", "content": "<p>[Notas de salida, corazón y fondo. Puedes dejarlas en la descripción del producto si prefieres.]</p>" } },
+        "c2": { "type": "collapsible", "settings": { "heading": "Envíos", "content": "<p>[Resumen de tu política de envíos.]</p>" } },
+        "c3": { "type": "collapsible", "settings": { "heading": "Cambios y devoluciones", "content": "<p>[Resumen de tu política de cambios y devoluciones.]</p>" } }
+      },
+      "block_order": ["a1", "a2", "a3", "c1", "c2", "c3"],
+      "settings": { "show_vendor": true, "short_desc": false, "show_dynamic_checkout": true }
+    },
+    "related": {
+      "type": "catalog",
+      "settings": { "anchor": "relacionados", "scheme": "cream", "eyebrow": "También te puede gustar", "heading": "Más fragancias", "limit": 4, "columns": 4, "show_desc": false, "filter_by": "none", "button_label": "Ver todo el catálogo" }
+    }
+  },
+  "order": ["main", "related"]
+}

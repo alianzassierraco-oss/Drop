@@ -1,0 +1,42 @@
+<section class="trust-strip scheme-{{ section.settings.scheme }}">
+  <div class="page-width">
+    <div class="trust-strip__grid" style="--cols: {{ section.blocks.size | at_most: 4 | at_least: 1 }}">
+      {%- for block in section.blocks -%}
+        <div class="trust-strip__item" data-reveal style="--d: {{ forloop.index0 | times: 0.08 }}s" {{ block.shopify_attributes }}>
+          {% render 'icon', name: block.settings.icon %}
+          <div>
+            <strong>{{ block.settings.title }}</strong>
+            {%- if block.settings.text != blank -%}<span>{{ block.settings.text }}</span>{%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Franja de confianza",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "select", "id": "scheme", "label": "Color", "default": "light", "options": [ { "value": "light", "label": "Blanco" }, { "value": "cream", "label": "Blanco cálido" }, { "value": "dark", "label": "Negro" } ] }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Elemento",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icono", "default": "truck", "options": [
+          { "value": "truck", "label": "Envío" }, { "value": "lock", "label": "Candado" }, { "value": "card", "label": "Tarjeta" },
+          { "value": "chat", "label": "Chat" }, { "value": "return", "label": "Devolución" }, { "value": "shield", "label": "Escudo" },
+          { "value": "gift", "label": "Regalo" }, { "value": "star", "label": "Estrella" }, { "value": "sparkle", "label": "Destello" },
+          { "value": "clock", "label": "Reloj" }, { "value": "drop", "label": "Gota" }
+        ] },
+        { "type": "text", "id": "title", "label": "Título", "default": "Título" },
+        { "type": "text", "id": "text", "label": "Texto" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Franja de confianza", "blocks": [ { "type": "item" }, { "type": "item" }, { "type": "item" }, { "type": "item" } ] }]
+}
+{% endschema %}

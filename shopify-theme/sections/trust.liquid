@@ -1,0 +1,52 @@
+<section class="section trust scheme-{{ section.settings.scheme }}">
+  <div class="page-width">
+    <div class="section-head" data-reveal>
+      {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<div class="muted">{{ section.settings.text }}</div>{%- endif -%}
+    </div>
+    <div class="trust__grid" data-reveal>
+      {%- for block in section.blocks -%}
+        <div class="trust__item" {{ block.shopify_attributes }}>
+          <div class="trust__icon">{% render 'icon', name: block.settings.icon %}</div>
+          <h3>{{ block.settings.title }}</h3>
+          {{ block.settings.text }}
+          {%- if block.settings.link != blank and block.settings.link_label != blank -%}
+            <p style="margin-top:14px"><a class="link-underline" href="{{ block.settings.link }}">{{ block.settings.link_label }}</a></p>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Compra con confianza",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "select", "id": "scheme", "label": "Color de fondo", "default": "dark", "options": [ { "value": "dark", "label": "Negro" }, { "value": "light", "label": "Blanco" }, { "value": "cream", "label": "Blanco cálido" } ] },
+    { "type": "text", "id": "eyebrow", "label": "Texto superior", "default": "Tu compra, en buenas manos" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Compra con tranquilidad" },
+    { "type": "richtext", "id": "text", "label": "Texto" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Bloque",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icono", "default": "truck", "options": [
+          { "value": "truck", "label": "Envío" }, { "value": "lock", "label": "Candado" }, { "value": "card", "label": "Tarjeta" },
+          { "value": "chat", "label": "Chat" }, { "value": "return", "label": "Devolución" }, { "value": "shield", "label": "Escudo" },
+          { "value": "gift", "label": "Regalo" }, { "value": "star", "label": "Estrella" }, { "value": "clock", "label": "Reloj" }
+        ] },
+        { "type": "text", "id": "title", "label": "Título", "default": "Título" },
+        { "type": "richtext", "id": "text", "label": "Texto", "default": "<p>Describe aquí este beneficio.</p>" },
+        { "type": "text", "id": "link_label", "label": "Texto del enlace" },
+        { "type": "url", "id": "link", "label": "Enlace" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Compra con confianza", "blocks": [ { "type": "item" }, { "type": "item" }, { "type": "item" }, { "type": "item" } ] }]
+}
+{% endschema %}

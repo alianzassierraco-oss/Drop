@@ -1,0 +1,114 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "t1": { "type": "trust", "settings": { "text": "Compra segura" } },
+        "t2": { "type": "trust", "settings": { "text": "Pago protegido" } },
+        "t3": { "type": "trust", "settings": { "text": "Asesoría personalizada" } }
+      },
+      "block_order": ["t1", "t2", "t3"],
+      "settings": {
+        "eyebrow": "Perfumería de autor",
+        "heading": "El lujo de <em>tu firma</em> olfativa",
+        "text": "<p>Fragancias seleccionadas para cada momento. Descubre nuestras promociones y encuentra el aroma que te define.</p>",
+        "button_label": "Comprar ahora",
+        "button2_label": "Ver promociones",
+        "button2_link": "",
+        "align": "left",
+        "height": 88,
+        "height_mobile": 86,
+        "overlay": 75,
+        "show_scroll": true
+      }
+    },
+    "trust_strip": {
+      "type": "trust-strip",
+      "blocks": {
+        "s1": { "type": "item", "settings": { "icon": "truck", "title": "Envíos", "text": "[Cobertura y tiempos de envío]" } },
+        "s2": { "type": "item", "settings": { "icon": "lock", "title": "Pago seguro", "text": "Checkout protegido" } },
+        "s3": { "type": "item", "settings": { "icon": "chat", "title": "Atención", "text": "Te asesoramos por WhatsApp" } },
+        "s4": { "type": "item", "settings": { "icon": "return", "title": "Cambios", "text": "[Resumen de tu política]" } }
+      },
+      "block_order": ["s1", "s2", "s3", "s4"],
+      "settings": { "scheme": "light" }
+    },
+    "promotions": {
+      "type": "promotions",
+      "blocks": {
+        "p1": { "type": "promo", "settings": { "layout": "featured", "badge": "bestseller", "kicker": "Promoción destacada", "text": "<p>[Describe brevemente tu mejor oferta.]</p>", "button_label": "Aprovechar oferta" } },
+        "p2": { "type": "promo", "settings": { "layout": "standard", "badge": "2x1", "offer_text": "2x1", "kicker": "Promoción 2x1", "text": "<p>[Condiciones de la promoción 2x1.]</p>", "button_label": "Quiero el 2x1" } },
+        "p3": { "type": "promo", "settings": { "layout": "standard", "badge": "special", "kicker": "Descuento especial", "text": "<p>[Detalle del descuento.]</p>", "button_label": "Ver oferta" } },
+        "p4": { "type": "promo", "settings": { "layout": "standard", "badge": "low", "kicker": "Edición limitada", "text": "<p>[Usa esta etiqueta solo si es real.]</p>", "button_label": "Comprar" } },
+        "p5": { "type": "promo", "settings": { "layout": "standard", "badge": "none", "kicker": "Promoción", "button_label": "Comprar" } },
+        "p6": { "type": "promo", "settings": { "layout": "standard", "badge": "none", "kicker": "Promoción", "button_label": "Comprar" } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4", "p5", "p6"],
+      "settings": {
+        "anchor": "promociones",
+        "scheme": "cream",
+        "eyebrow": "Ofertas exclusivas",
+        "heading": "Promociones de la temporada",
+        "text": "<p>Las mejores oportunidades para llevar tu fragancia favorita.</p>"
+      }
+    },
+    "combos": {
+      "type": "combos",
+      "blocks": {
+        "c1": { "type": "combo", "settings": { "kicker": "Combo", "items": "[Perfume 1]\n[Perfume 2]", "button_label": "Quiero este combo" } },
+        "c2": { "type": "combo", "settings": { "kicker": "Combo", "items": "[Perfume 1]\n[Perfume 2]\n[Perfume 3]", "button_label": "Quiero este combo" } },
+        "c3": { "type": "combo", "settings": { "kicker": "Combo regalo", "items": "[Perfume 1]\n[Perfume 2]", "button_label": "Quiero este combo" } }
+      },
+      "block_order": ["c1", "c2", "c3"],
+      "settings": {
+        "anchor": "combos",
+        "scheme": "dark",
+        "eyebrow": "Combos",
+        "heading": "Más fragancias, mayor ahorro",
+        "text": "<p>Combina tus aromas favoritos y aprovecha un precio especial. Ideales para regalar o para tener una fragancia para cada ocasión.</p>",
+        "savings_label": "Ahorras"
+      }
+    },
+    "catalog": {
+      "type": "catalog",
+      "settings": {
+        "anchor": "catalogo",
+        "scheme": "light",
+        "eyebrow": "Catálogo",
+        "heading": "Encuentra tu fragancia",
+        "limit": 12,
+        "columns": 4,
+        "show_desc": true,
+        "filter_by": "type",
+        "tag_prefix": "familia:",
+        "button_label": "Ver todo el catálogo"
+      }
+    },
+    "trust": {
+      "type": "trust",
+      "blocks": {
+        "b1": { "type": "item", "settings": { "icon": "truck", "title": "Envíos", "text": "<p>[Indica aquí tu cobertura, tiempos y costos de envío.]</p>" } },
+        "b2": { "type": "item", "settings": { "icon": "card", "title": "Medios de pago", "text": "<p>Pagos procesados de forma segura. [Lista los medios de pago que aceptas.]</p>" } },
+        "b3": { "type": "item", "settings": { "icon": "chat", "title": "Atención al cliente", "text": "<p>Escríbenos y te ayudamos a elegir tu fragancia. [Horario de atención]</p>" } },
+        "b4": { "type": "item", "settings": { "icon": "return", "title": "Cambios y devoluciones", "text": "<p>[Resume aquí tu política de cambios y devoluciones.]</p>" } }
+      },
+      "block_order": ["b1", "b2", "b3", "b4"],
+      "settings": { "scheme": "cream", "eyebrow": "Tu compra, en buenas manos", "heading": "Compra con tranquilidad" }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": { "scheme": "cream", "eyebrow": "Opiniones", "heading": "Lo que dicen nuestros clientes" }
+    },
+    "cta": {
+      "type": "cta-banner",
+      "settings": {
+        "eyebrow": "Tu próxima fragancia",
+        "heading": "Deja una huella <em>inolvidable</em>",
+        "text": "<p>¿No sabes cuál elegir? Escríbenos y te ayudamos a encontrar el aroma ideal.</p>",
+        "button_label": "Comprar ahora",
+        "show_wa": true
+      }
+    }
+  },
+  "order": ["hero", "trust_strip", "promotions", "combos", "catalog", "trust", "testimonials", "cta"]
+}

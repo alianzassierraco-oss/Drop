@@ -1,0 +1,10 @@
+<div class="page-hero"><div class="page-width"><span class="eyebrow" style="justify-content:center">{{ article.published_at | date: format: 'date' }}</span><h1>{{ article.title }}</h1></div></div>
+<section class="section">
+  <div class="page-width">
+    {%- if article.image -%}<div style="max-width:980px;margin:0 auto 50px">{{ article.image | image_url: width: 1600 | image_tag: loading: 'lazy', alt: article.title }}</div>{%- endif -%}
+    <div class="rte">{{ article.content }}</div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Artículo", "settings": [] }
+{% endschema %}

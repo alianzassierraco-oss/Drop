@@ -1,0 +1,9 @@
+<div class="page-hero"><div class="page-width"><h1>{{ 'customer.order' | t }} {{ order.name }}</h1></div></div>
+<section class="section"><div class="page-width">
+<p><a class="link-underline" href="{{ routes.account_url }}">{{ 'customer.account' | t }}</a></p>
+<p>{{ order.created_at | date: format: 'date' }} · {{ order.financial_status_label }} · {{ order.fulfillment_status_label }}</p>
+<table class="table"><tbody>
+{%- for li in order.line_items -%}<tr><td>{{ li.title }}</td><td>× {{ li.quantity }}</td><td>{{ li.final_line_price | money }}</td></tr>{%- endfor -%}
+<tr><th colspan="2">{{ 'customer.total' | t }}</th><th>{{ order.total_price | money_with_currency }}</th></tr>
+</tbody></table>
+</div></section>

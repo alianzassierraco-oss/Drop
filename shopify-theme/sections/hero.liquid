@@ -1,0 +1,75 @@
+{%- liquid
+  assign img = section.settings.image
+  assign img_m = section.settings.image_mobile | default: img
+-%}
+<section class="hero{% if section.settings.align == 'center' %} hero--center{% endif %}" style="--hero-h: {{ section.settings.height }}vh; --hero-h-mobile: {{ section.settings.height_mobile }}vh; --overlay: {{ section.settings.overlay | divided_by: 100.0 }};">
+  {%- if img != blank -%}
+    <div class="hero__media">
+      <picture>
+        {%- if section.settings.image_mobile != blank -%}
+          <source media="(max-width: 749px)" srcset="{{ img_m | image_url: width: 750 }} 750w, {{ img_m | image_url: width: 1100 }} 1100w" sizes="100vw">
+        {%- endif -%}
+        {{ img | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '750, 1100, 1500, 1900, 2400', sizes: '100vw', alt: img.alt | default: section.settings.heading | strip_html }}
+      </picture>
+    </div>
+  {%- else -%}
+    <div class="hero__placeholder">{% render 'placeholder-bottle', id: 'hero' %}</div>
+  {%- endif -%}
+
+  <div class="page-width" style="width:100%">
+    <div class="hero__content">
+      {%- if section.settings.eyebrow != blank -%}<span class="eyebrow" data-hero style="--d:.15s">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2 class="hero__title" data-hero style="--d:.3s">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}<div class="hero__text" data-hero style="--d:.45s">{{ section.settings.text }}</div>{%- endif -%}
+      <div class="hero__ctas" data-hero style="--d:.6s">
+        {%- if section.settings.button_label != blank -%}
+          <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="btn btn--gold btn--lg">{{ section.settings.button_label }} {% render 'icon', name: 'arrow' %}</a>
+        {%- endif -%}
+        {%- if section.settings.button2_label != blank -%}
+          <a href="{{ section.settings.button2_link | default: '#promociones' }}" class="btn btn--outline btn--lg">{{ section.settings.button2_label }}</a>
+        {%- endif -%}
+      </div>
+      {%- if section.blocks.size > 0 -%}
+        <ul class="hero__trust" data-hero style="--d:.75s">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}>{% render 'icon', name: 'check' %}{{ block.settings.text }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+  {%- if section.settings.show_scroll -%}<span class="hero__scroll" aria-hidden="true"></span>{%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Portada principal",
+  "tag": "div",
+  "class": "section-hero",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Fotografía", "info": "Recomendado: 2400 × 1400 px. Una foto profesional de tus perfumes sobre fondo oscuro." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Fotografía para móvil (opcional)", "info": "Recomendado: 1100 × 1600 px vertical." },
+    { "type": "text", "id": "eyebrow", "label": "Texto superior", "default": "Perfumería de autor" },
+    { "type": "inline_richtext", "id": "heading", "label": "Título", "default": "El lujo de <em>tu firma</em> olfativa", "info": "Usa cursiva para resaltar en dorado." },
+    { "type": "richtext", "id": "text", "label": "Texto", "default": "<p>Fragancias seleccionadas para cada momento. Descubre nuestras promociones y encuentra el aroma que te define.</p>" },
+    { "type": "text", "id": "button_label", "label": "Botón principal", "default": "Comprar ahora" },
+    { "type": "url", "id": "button_link", "label": "Enlace del botón principal" },
+    { "type": "text", "id": "button2_label", "label": "Botón secundario", "default": "Ver promociones" },
+    { "type": "url", "id": "button2_link", "label": "Enlace del botón secundario", "info": "Por defecto lleva a la sección de promociones." },
+    { "type": "select", "id": "align", "label": "Alineación", "default": "left", "options": [ { "value": "left", "label": "Izquierda" }, { "value": "center", "label": "Centro" } ] },
+    { "type": "range", "id": "height", "label": "Altura (computador)", "min": 60, "max": 100, "step": 2, "unit": "vh", "default": 88 },
+    { "type": "range", "id": "height_mobile", "label": "Altura (móvil)", "min": 60, "max": 100, "step": 2, "unit": "vh", "default": 86 },
+    { "type": "range", "id": "overlay", "label": "Oscurecer imagen", "min": 0, "max": 95, "step": 5, "unit": "%", "default": 75 },
+    { "type": "checkbox", "id": "show_scroll", "label": "Mostrar indicador de desplazamiento", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "trust",
+      "name": "Punto de confianza",
+      "settings": [ { "type": "text", "id": "text", "label": "Texto", "default": "Pago seguro" } ]
+    }
+  ],
+  "presets": [{ "name": "Portada principal" }]
+}
+{% endschema %}
