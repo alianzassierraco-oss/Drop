@@ -1,2 +1,4 @@
 voz/
 *.mp4
+.voz_cache/
+__pycache__/

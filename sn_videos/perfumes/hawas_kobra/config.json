@@ -5,7 +5,7 @@
  "foto": "frasco.png",
  "dupe_foto": "dupe.png",
  "paleta": "esmeralda",
- "gancho": "MIRA ESTO ANTES DE COMPRAR EL HAWAS KOBRA",
+ "gancho": "ANTES DE COMPRAR EL HAWAS KOBRA, MIRA ESTO",
  "dupe_txt": "ES DUPE DE ESTE",
  "notas": [
   [
@@ -142,8 +142,13 @@
  "escenas": [
   [
    "hook",
-   "Mira este video antes de comprar el Hawas Kobra.",
-   "Mira este video antes de comprar el Hawás Kobra."
+   "Antes de comprar el Hawas Kobra, mira este video.",
+   "Antes de comprar el Hawás Kobra, mira este video."
+  ],
+  [
+   "precio",
+   "Este perfume árabe huele idéntico a un perfume de más de 1.800.000 pesos colombianos.",
+   "Este perfume árabe huele idéntico a un perfume de más de un millón ochocientos mil pesos colombianos."
   ],
   [
    "reveal",

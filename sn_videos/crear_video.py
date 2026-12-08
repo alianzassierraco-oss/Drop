@@ -16,7 +16,7 @@ c.update(PALETAS[c.get("paleta") or random.choice(list(PALETAS))])
 c.setdefault("marca","SN DECANTS"); c.setdefault("usuario","SN DECANTS"); c.setdefault("logo",os.path.join(AQUI,"logo_sn.png"))
 for key in ("foto","dupe_foto"):
     if c.get(key) and not os.path.isabs(c[key]): c[key]=os.path.join(base,c[key])
-MIN={"dupe":4.5,"hook":3.0,"reveal":3.4,"notas":8.0,"acordes":5.0,"stats":4.8,"uso":5.2,"veredicto":4.3,"cta":4.2}
+MIN={"precio":4.0,"dupe":4.5,"hook":3.0,"reveal":3.4,"notas":8.0,"acordes":5.0,"stats":4.8,"uso":5.2,"veredicto":4.3,"cta":4.2}
 import re, io, urllib.request
 from musica import musica
 sr=44100; MOTOR=c.get("motor","kokoro"); aud=[];guion=[]
@@ -27,7 +27,10 @@ def hablar(texto):
     if MOTOR=="elevenlabs":  # la clave la pone el proxy del entorno (cabecera xi-api-key)
         body=json.dumps({"text":texto,"model_id":"eleven_multilingual_v2","voice_settings":{"stability":0.45,"similarity_boost":0.8,"style":0.3,"use_speaker_boost":True}}).encode()
         req=urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{c.get('voz_id','pNInz6obpgDQGcFmaJgB')}?output_format=mp3_44100_128",data=body,headers={"Content-Type":"application/json","xi-api-key":os.environ.get("ELEVENLABS_API_KEY","proxy-injected")})
-        mp3=urllib.request.urlopen(req,timeout=120).read()
+        import hashlib; cache=os.path.join(base,".voz_cache"); os.makedirs(cache,exist_ok=True)
+        fn=os.path.join(cache,hashlib.md5((c.get('voz_id','')+texto).encode()).hexdigest()+".mp3")
+        if os.path.exists(fn): mp3=open(fn,"rb").read()
+        else: mp3=urllib.request.urlopen(req,timeout=120).read(); open(fn,"wb").write(mp3)
         pcm=subprocess.run(["ffmpeg","-loglevel","error","-i","-","-f","f32le","-ac","1","-ar",str(sr),"-"],input=mp3,capture_output=True,check=True).stdout
         return np.frombuffer(pcm,dtype=np.float32).astype(float)
     segs=[]
