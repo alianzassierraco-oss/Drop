@@ -116,6 +116,12 @@ def sc_hook(im,d,t,dur):
     for j,l in enumerate(ls): pill(d,540,lerp(150,290,a)+j*100,l,FB(56),(15,15,20),G)
 def sc_reveal(im,d,t,dur):
     if t<0.35: d.rectangle([0,0,W,H],fill=(255,245,220)); return
+    if C.get("dia_frascos"):
+        paste_h(im,FOTO,540,780,lerp(760,640,ease((t-0.35)/0.5))); mini(im,d,0.55)
+        a=back((t-0.6)/0.5); x=lerp(-500,540,a)
+        d.rounded_rectangle([x-300,1130,x+300,1240],20,fill=(15,15,20),outline=G,width=4); d.text((x,1168),C["producto"],font=FB(58),fill=G,anchor="mm"); d.text((x,1215),C["sub"],font=FR(28),fill=(200,200,210),anchor="mm")
+        if C.get("reveal_txt"): pill(d,540,lerp(100,300,back((t-0.4)/0.5)),C["reveal_txt"],FB(56),(15,15,20),G)
+        return
     bottle(im,540,930,lerp(1.25,1.0,ease((t-0.35)/0.5)),1,t)
     if C.get("reveal_txt"): pill(d,540,lerp(100,300,back((t-0.4)/0.5)),C["reveal_txt"],FB(56),(15,15,20),G)
     a=back((t-0.6)/0.5); x=lerp(-500,540,a)
@@ -166,17 +172,23 @@ def sc_dia(im,d,t,dur):
         if b<=0: continue
         x=200+i*340; paste_h(im,img(p),x,lerp(1500,1050,min(1,b)),430)
         d.text((x,1310),lb,font=FB(30),fill=(200,200,210),anchor="mm")
+def mini(im,d,alpha=1.0,y=1370,h=180):
+    for i,(p,lb) in enumerate(C["dia_frascos"]):
+        L=img(p)
+        if alpha<1: L=L.copy(); L.putalpha(L.getchannel("A").point(lambda v:int(v*alpha)))
+        x=270+i*270; paste_h(im,L,x,y,h); d.text((x,y+h/2+22),lb,font=FB(24),fill=tuple(int(c*(0.5+0.5*alpha)) for c in (200,200,210)),anchor="mm")
 def sc_noche(im,d,t,dur):
     d.rectangle([0,0,W,1720],fill=(6,6,14)); bg=(6,6,14)
     random.seed(7)
     for _ in range(60):
         x,y=random.uniform(0,W),random.uniform(200,1500); r=random.uniform(1.5,4)*(0.6+0.4*math.sin(t*3+x)); d.ellipse([x-r,y-r,x+r,y+r],fill=(220,220,255))
-    moon(d,540,560,110,bg)
+    moon(d,930,480,60,bg)
     a=back(t/0.5); pill(d,540,lerp(150,300,a),C.get("noche_txt1","PERO PARA LA NOCHE..."),FB(60),"white",(60,60,110))
+    sil=SIL.copy(); ImageDraw.Draw(sil).text((sil.width/2,sil.height*0.6),"?",font=FB(int(sil.height*0.3)),fill=G,anchor="mm")
+    paste_h(im,sil,540,800+8*math.sin(t*3),560)
     if t>1.0:
-        b=back((t-1.0)/0.4); pill(d,540,820,C.get("noche_txt2","NO HAY TANTOS"),FB(int(76*min(1.2,b))),(15,15,20),G)
-    for i,(p,lb) in enumerate(C["dia_frascos"]):
-        L=img(p).copy(); L.putalpha(L.getchannel("A").point(lambda v:int(v*0.35))); paste_h(im,L,200+i*340,1150,330)
+        b=back((t-1.0)/0.4); pill(d,540,1140,C.get("noche_txt2","NO HAY TANTOS"),FB(int(70*min(1.2,b))),(15,15,20),G)
+    mini(im,d,0.4)
 def sc_preventa(im,d,t,dur):
     bottle(im,540,950,0.85,1,t)
     a=back(t/0.4); r=1+0.05*math.sin(t*7)
