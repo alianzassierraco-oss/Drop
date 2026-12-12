@@ -134,8 +134,8 @@
   ],
   [
    "noche",
-   "Pero para la noche... no hay tantos.",
-   "Pero para la noche... no hay tantos."
+   "Pero para la noche, no hay tantos.",
+   "Pero para la noche, no hay tantos."
   ],
   [
    "reveal",
@@ -177,5 +177,6 @@
    "Compra tu decant en SN Decants. Link en la descripción de la cuenta.",
    "Compra tu decant en ese ene Decants. El link está en la descripción de la cuenta."
   ]
- ]
+ ],
+ "ritmo": "rapido"
 }

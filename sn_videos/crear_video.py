@@ -42,7 +42,10 @@ def hablar(texto):
         x=np.interp(np.arange(int(len(x)*sr/r))*r/sr,np.arange(len(x)),x); segs+=[x,np.zeros(int(0.22*sr))]
     return np.concatenate(segs[:-1])
 for kind,sub,voz in c["escenas"]:
-    a=hablar(voz); L=len(a)/sr; dur=round(max(MIN[kind],L+0.6),2)
+    a=hablar(voz)
+    nz=np.nonzero(np.abs(a)>0.01)[0]
+    if len(nz): a=a[max(0,nz[0]-int(0.03*sr)):nz[-1]+int(0.08*sr)]  # quita silencios al inicio y final
+    L=len(a)/sr; dur=round(max(MIN[kind],L+0.6),2) if c.get("ritmo")!="rapido" else round(max(1.6,L+0.3),2)
     pad=np.zeros(int(dur*sr)); pad[int(0.15*sr):int(0.15*sr)+len(a)]=a[:len(pad)-int(0.15*sr)]; aud.append(pad); guion.append([dur,kind,sub,"",L]); print(kind,round(L,2),dur)
 v=np.concatenate(aud); vr=os.path.join(base,"_v.wav"); vf=os.path.join(base,"_vf.wav"); sf.write(vr,v,sr)
 fx="loudnorm=I=-15:TP=-1.5" if MOTOR=="elevenlabs" else "highpass=f=90,equalizer=f=200:t=q:w=1:g=2,equalizer=f=3500:t=q:w=1.5:g=3,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,aecho=0.85:0.6:35|70:0.10|0.05,loudnorm=I=-15:TP=-1.5"
