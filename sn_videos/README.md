@@ -17,3 +17,11 @@ B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
 curl -sSfLO $B/voices-v1.0.bin && curl -sSfLO $B/kokoro-v1.0.int8.onnx
 ```
 Los archivos de voz no se guardan en el repositorio (pesan ~120 MB).
+
+## Foto original del frasco (Fragrantica)
+El entorno permite descargar de Fragrantica. Busca el perfume en Fragrantica, toma el número del final de su URL
+(p. ej. `.../Hawas-Ice-89050.html` → 89050) y descarga la foto en alta resolución:
+```
+curl -sSfL -A "Mozilla/5.0" -o foto_original.jpg https://fimgs.net/mdimg/perfume/o.89050.jpg
+```
+Luego recorta el fondo blanco para obtener `frasco.png`.
