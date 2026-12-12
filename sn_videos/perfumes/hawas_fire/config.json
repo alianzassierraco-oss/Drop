@@ -1,0 +1,181 @@
+{
+ "serie": "LANZAMIENTO",
+ "producto": "HAWAS FIRE",
+ "sub": "Rasasi · Eau de Parfum",
+ "foto": "frasco.png",
+ "paleta": "rubi",
+ "motor": "elevenlabs",
+ "voz_id": "pNInz6obpgDQGcFmaJgB",
+ "dia_frascos": [
+  [
+   "ice.png",
+   "HAWAS ICE"
+  ],
+  [
+   "kobra.png",
+   "HAWAS KOBRA"
+  ],
+  [
+   "for_him.png",
+   "HAWAS FOR HIM"
+  ]
+ ],
+ "reveal_txt": "POR ESO RASASI SACÓ...",
+ "notas": [
+  [
+   "SALIDA",
+   "Salvia esclarea"
+  ],
+  [
+   "CORAZÓN",
+   "Notas marinas · Jazmín egipcio"
+  ],
+  [
+   "FONDO",
+   "Ámbar · Notas minerales · Ámbar gris"
+  ]
+ ],
+ "acordes": [
+  [
+   "Ambarado",
+   100,
+   [
+    200,
+    110,
+    40
+   ]
+  ],
+  [
+   "Aromático",
+   90,
+   [
+    70,
+    125,
+    110
+   ]
+  ],
+  [
+   "Marino",
+   80,
+   [
+    50,
+    120,
+    180
+   ]
+  ],
+  [
+   "Floral",
+   65,
+   [
+    190,
+    80,
+    130
+   ]
+  ],
+  [
+   "Mineral",
+   55,
+   [
+    120,
+    120,
+    135
+   ]
+  ]
+ ],
+ "stats": [
+  [
+   "DURACIÓN",
+   9
+  ],
+  [
+   "PROYECCIÓN",
+   9
+  ],
+  [
+   "PRECIO / CALIDAD",
+   9
+  ]
+ ],
+ "uso": [
+  [
+   "NOCHE",
+   1
+  ],
+  [
+   "CITAS",
+   1
+  ],
+  [
+   "FIESTAS",
+   1
+  ],
+  [
+   "INVIERNO",
+   1
+  ],
+  [
+   "OFICINA",
+   0
+  ],
+  [
+   "DÍA",
+   0
+  ]
+ ],
+ "nota_final": "9.1",
+ "sello": "MUY BUENO",
+ "cta_txt": "LINK EN LA DESCRIPCIÓN",
+ "salida": "hawas_fire.mp4",
+ "escenas": [
+  [
+   "dia",
+   "Hay muchos Hawas para el día.",
+   "Hay muchos Hawas para el día."
+  ],
+  [
+   "noche",
+   "Pero para la noche... no hay tantos.",
+   "Pero para la noche... no hay tantos."
+  ],
+  [
+   "reveal",
+   "Por eso Rasasi sacó el Hawas Fire.",
+   "Por eso, Rasasi sacó el Hawás Fáier."
+  ],
+  [
+   "notas",
+   "Abre con salvia, en el corazón notas marinas y jazmín, y de fondo ámbar y ámbar gris.",
+   "Abre con salvia. En el corazón, notas marinas y jazmín. Y de fondo, ámbar y ámbar gris."
+  ],
+  [
+   "acordes",
+   "Es ambarado, aromático y marino, con un toque floral.",
+   "Es ambarado, aromático y marino, con un toque floral."
+  ],
+  [
+   "stats",
+   "Las reseñas dicen que proyecta muchísimo y dura todo el día.",
+   "Las reseñas dicen que proyecta muchísimo, y dura todo el día."
+  ],
+  [
+   "uso",
+   "Hecho para la noche: citas, fiestas e invierno.",
+   "Hecho para la noche: citas, fiestas e invierno."
+  ],
+  [
+   "veredicto",
+   "Mi veredicto: 9.1 de 10. Es un perfumazo.",
+   "Mi veredicto: nueve punto uno, de diez. Es un perfumazo."
+  ],
+  [
+   "preventa",
+   "Y ya está en preventa. Aparta el tuyo.",
+   "Y ya está en preventa. Aparta el tuyo."
+  ],
+  [
+   "cta",
+   "Compra tu decant en SN Decants. Link en la descripción de la cuenta.",
+   "Compra tu decant en ese ene Decants. El link está en la descripción de la cuenta."
+  ]
+ ]
+}

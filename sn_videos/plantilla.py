@@ -117,6 +117,7 @@ def sc_hook(im,d,t,dur):
 def sc_reveal(im,d,t,dur):
     if t<0.35: d.rectangle([0,0,W,H],fill=(255,245,220)); return
     bottle(im,540,930,lerp(1.25,1.0,ease((t-0.35)/0.5)),1,t)
+    if C.get("reveal_txt"): pill(d,540,lerp(100,300,back((t-0.4)/0.5)),C["reveal_txt"],FB(56),(15,15,20),G)
     a=back((t-0.6)/0.5); x=lerp(-500,540,a)
     d.rounded_rectangle([x-330,1340,x+330,1470],20,fill=(15,15,20),outline=G,width=4); d.text((x,1385),C["producto"],font=FB(64),fill=G,anchor="mm"); d.text((x,1440),C["sub"],font=FR(32),fill=(200,200,210),anchor="mm")
 DUPE=None
@@ -146,6 +147,42 @@ def sc_precio(im,d,t,dur):
             ang=k*36+t*40; x=540+430*math.cos(math.radians(ang)); y=930+250*math.sin(math.radians(ang))
             d.text((x,y),"$",font=FB(54),fill=tuple(int(c*0.8) for c in G),anchor="mm")
     d.text((540,880),txt,font=FB(int(120*r)),fill="white",anchor="mm"); d.text((540,1010),C.get("precio_moneda","PESOS COLOMBIANOS"),font=FB(48),fill=G,anchor="mm")
+_IMG={}
+def img(p):
+    if p not in _IMG: _IMG[p]=Image.open(p).convert("RGBA")
+    return _IMG[p]
+def sun(d,cx,cy,t,r=60,col=(255,200,60)):
+    d.ellipse([cx-r,cy-r,cx+r,cy+r],fill=col)
+    for k in range(10):
+        a=math.radians(k*36+t*30); d.line([cx+math.cos(a)*(r+15),cy+math.sin(a)*(r+15),cx+math.cos(a)*(r+45),cy+math.sin(a)*(r+45)],fill=col,width=10)
+def moon(d,cx,cy,r,bg):
+    d.ellipse([cx-r,cy-r,cx+r,cy+r],fill=(235,235,250)); d.ellipse([cx-r+r*0.45,cy-r-r*0.15,cx+r+r*0.45,cy+r-r*0.15],fill=bg)
+def sc_dia(im,d,t,dur):
+    a=back(t/0.5); ls=textwrap.wrap(C.get("dia_txt","HAY MUCHOS HAWAS PARA EL DÍA"),20)
+    for j,l in enumerate(ls): pill(d,540,lerp(150,330,a)+j*100,l,FB(60),(15,15,20),(255,205,80))
+    sun(d,540,620,t)
+    for i,(p,lb) in enumerate(C["dia_frascos"]):
+        b=back((t-0.4-i*0.35)/0.5)
+        if b<=0: continue
+        x=200+i*340; paste_h(im,img(p),x,lerp(1500,1050,min(1,b)),430)
+        d.text((x,1310),lb,font=FB(30),fill=(200,200,210),anchor="mm")
+def sc_noche(im,d,t,dur):
+    d.rectangle([0,0,W,1720],fill=(6,6,14)); bg=(6,6,14)
+    random.seed(7)
+    for _ in range(60):
+        x,y=random.uniform(0,W),random.uniform(200,1500); r=random.uniform(1.5,4)*(0.6+0.4*math.sin(t*3+x)); d.ellipse([x-r,y-r,x+r,y+r],fill=(220,220,255))
+    moon(d,540,560,110,bg)
+    a=back(t/0.5); pill(d,540,lerp(150,300,a),C.get("noche_txt1","PERO PARA LA NOCHE..."),FB(60),"white",(60,60,110))
+    if t>1.0:
+        b=back((t-1.0)/0.4); pill(d,540,820,C.get("noche_txt2","NO HAY TANTOS"),FB(int(76*min(1.2,b))),(15,15,20),G)
+    for i,(p,lb) in enumerate(C["dia_frascos"]):
+        L=img(p).copy(); L.putalpha(L.getchannel("A").point(lambda v:int(v*0.35))); paste_h(im,L,200+i*340,1150,330)
+def sc_preventa(im,d,t,dur):
+    bottle(im,540,950,0.85,1,t)
+    a=back(t/0.4); r=1+0.05*math.sin(t*7)
+    L=Image.new("RGBA",(760,220),(0,0,0,0)); q=ImageDraw.Draw(L); q.rounded_rectangle([10,10,750,210],40,fill=(230,40,60)); q.text((380,112),C.get("preventa_txt","¡PREVENTA!"),font=FB(100),fill="white",anchor="mm")
+    L=L.rotate(-6,expand=True,resample=Image.BICUBIC); s_=max(0.05,a*r); L=L.resize((int(L.width*s_),int(L.height*s_))); im.paste(L,(int(540-L.width/2),int(380-L.height/2)),L)
+    if t>1.0: pill(d,540,1420,C.get("preventa_sub","APARTA EL TUYO YA"),FB(52),(15,15,20),G)
 def sc_acordes(im,d,t,dur):
     d.text((540,320),"ACORDES",font=FB(76),fill="white",anchor="mm")
     for i,(k,v,c) in enumerate(C["acordes"]):
@@ -205,7 +242,7 @@ def sc_cta(im,d,t,dur):
     if C.get("cta_txt") and t>0.4: pill(d,540,1480,C["cta_txt"],FB(40),(15,15,20),G)
     if t>1.2:
         hx,hy=lerp(800,540+ww/2-120,ease((t-1.2)/0.25)),lerp(1600,y+40,ease((t-1.2)/0.25)); d.ellipse([hx-38,hy-38,hx+38,hy+38],fill=(255,255,255),outline=(0,0,0),width=4)
-SC={"precio":sc_precio,"dupe":sc_dupe,"acordes":sc_acordes,"hook":sc_hook,"reveal":sc_reveal,"notas":sc_notas,"stats":sc_stats,"uso":sc_uso,"veredicto":sc_veredicto,"cta":sc_cta}
+SC={"dia":sc_dia,"noche":sc_noche,"preventa":sc_preventa,"precio":sc_precio,"dupe":sc_dupe,"acordes":sc_acordes,"hook":sc_hook,"reveal":sc_reveal,"notas":sc_notas,"stats":sc_stats,"uso":sc_uso,"veredicto":sc_veredicto,"cta":sc_cta}
 load_foto()
 out=sys.argv[2] if len(sys.argv)>2 else "../reseña_ejemplo.mp4"
 pr=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-c:v","libx264","-pix_fmt","yuv420p","-crf","20",out],stdin=subprocess.PIPE)
@@ -213,7 +250,7 @@ n=len(C["guion"])
 for si,g_ in enumerate(C["guion"]):
     dur,kind,txt=g_[:3]; span=g_[4] if len(g_)>4 else dur*0.92
     for f in range(int(dur*FPS)):
-        t=f/FPS; im=Image.blend(BG,ImageChops.add(BG,GL),1.0) if kind in("hook","reveal","notas","cta","acordes","dupe","precio") else BG.copy(); d=ImageDraw.Draw(im)
+        t=f/FPS; im=Image.blend(BG,ImageChops.add(BG,GL),1.0) if kind in("hook","reveal","notas","cta","acordes","dupe","precio","dia","preventa") else BG.copy(); d=ImageDraw.Draw(im)
         for x,y,r,v in PART:
             yy=(y-t*v-si*40)%H; c=tuple(int(lerp(C["bg2"][i],G[i],0.25+0.35*(0.5+0.5*math.sin(t*2+x)))) for i in range(3)); d.ellipse([x-r/2,yy-r/2,x+r/2,yy+r/2],fill=c)
         SC[kind](im,d,t,dur); d=ImageDraw.Draw(im)

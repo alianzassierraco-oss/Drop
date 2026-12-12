@@ -15,8 +15,11 @@ PALETAS={ # cada video con colores distintos
 c.update(PALETAS[c.get("paleta") or random.choice(list(PALETAS))])
 c.setdefault("marca","SN DECANTS"); c.setdefault("usuario","SN DECANTS"); c.setdefault("logo",os.path.join(AQUI,"logo_sn.png"))
 for key in ("foto","dupe_foto"):
+    pass
+c["dia_frascos"]=[[os.path.join(base,p) if not os.path.isabs(p) else p,l] for p,l in c.get("dia_frascos",[])]
+for key in ("foto","dupe_foto"):
     if c.get(key) and not os.path.isabs(c[key]): c[key]=os.path.join(base,c[key])
-MIN={"precio":4.0,"dupe":4.5,"hook":3.0,"reveal":3.4,"notas":8.0,"acordes":5.0,"stats":4.8,"uso":5.2,"veredicto":4.3,"cta":4.2}
+MIN={"dia":4.5,"noche":4.0,"preventa":4.0,"precio":4.0,"dupe":4.5,"hook":3.0,"reveal":3.4,"notas":8.0,"acordes":5.0,"stats":4.8,"uso":5.2,"veredicto":4.3,"cta":4.2}
 import re, io, urllib.request
 from musica import musica
 sr=44100; MOTOR=c.get("motor","kokoro"); aud=[];guion=[]
