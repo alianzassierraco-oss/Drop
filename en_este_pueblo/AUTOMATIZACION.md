@@ -20,3 +20,12 @@ Voces: ElevenLabs, plan sin confirmar (probablemente gratuito, sin licencia come
 ## Parar y avisar si
 - Windsor pide pagar o deja de estar conectado, se acaban los créditos de voz o YouTube avisa de un problema en el canal.
 - Nunca contratar ni pagar nada.
+
+## Vídeo largo semanal
+- Sábados a las 15:00 (America/Bogota); se crea el viernes por la tarde. Duración: 8 a 10 minutos.
+- Horizontal 1920x1080, con planos recompuestos: nunca un Short vertical con bandas a los lados.
+- Contenido: una historia larga nueva (4 minutos o más) y las mejores historias de la semana, unidas por un narrador o personaje con escenas nuevas. No alargar con pausas ni repeticiones.
+- Descripción con capítulos (empiezan en 0:00) y sin #shorts. Reutilizar las voces ya generadas de los Shorts para no gastar créditos.
+- Máximo 95 MB (límite de Windsor y de GitHub: 100 MB); ajustar el bitrate a la duración.
+- Los créditos de voz son primero para los Shorts diarios. Si no alcanzan, no hacer el largo y avisar.
+- En `episodios.md` se numera como L01, L02...
