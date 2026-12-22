@@ -160,3 +160,5 @@ window.frame=(t)=>{
  if(t>A.di+.55){const k=pop(t,A.di+.55);out.save();out.translate(540,215);out.scale(k,k);out.fillStyle='#fff';out.strokeStyle='#14101c';out.lineWidth=14;out.beginPath();out.roundRect(-455,-120,910,240,54);out.fill();out.stroke();out.fillStyle='#14101c';out.font='900 58px P';out.textAlign='center';out.textBaseline='middle';out.fillText('Solo 2 palabras…',0,-42);out.fillText('¿a quién se las dirías?',0,44);out.restore()}
  return out.canvas.toDataURL('image/jpeg',.94)};
 window.ready=true;
+// acceso para marca.js (foto y banner)
+window.K={T,S,R,cam,W,H,mood,reset,put,reach,look,cheer,lights,jh,table,j1,j2,ball,FEST,BUNT,OUT,clouds,ALL,ana,teo,don,lia,k1,k2,tom,SK};
