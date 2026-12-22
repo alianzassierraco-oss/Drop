@@ -4,3 +4,4 @@ frames/
 music.wav
 mezcla.wav
 __pycache__/
+!publicar/*.mp4
