@@ -29,3 +29,10 @@ Voces: ElevenLabs, plan sin confirmar (probablemente gratuito, sin licencia come
 - Máximo 95 MB (límite de Windsor y de GitHub: 100 MB); ajustar el bitrate a la duración.
 - Los créditos de voz son primero para los Shorts diarios. Si no alcanzan, no hacer el largo y avisar.
 - En `episodios.md` se numera como L01, L02...
+
+## Voz y créditos (sin presupuesto para un plan de pago)
+- El usuario quiere mantener la voz del episodio 1 (narrador `NAR` de `voces.py`). Las voces de Kokoro (Santa, Dora, Alex y sus mezclas) no le gustaron: no usarlas.
+- Plan gratuito: unos 10.000 créditos al mes. **Máximo 320 caracteres de narración por Short**, contando a todos los personajes; contar antes de generar.
+- Generar cada frase una sola vez. Contar más con imagen, gestos y efectos; duración de 25 a 40 s.
+- No imitar ni clonar la voz de ElevenLabs con otra herramienta, ni la de personas reales.
+- El vídeo largo no debe gastar créditos nuevos: reutiliza los audios de los Shorts. Las escenas nuevas necesitan una voz gratuita que el usuario haya aprobado; si no la hay, no hacer el largo y avisar.
