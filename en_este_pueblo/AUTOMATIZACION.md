@@ -24,7 +24,7 @@ Voces: ElevenLabs, plan sin confirmar (probablemente gratuito, sin licencia come
 ## Vídeo largo semanal
 - Sábados a las 15:00 (America/Bogota); se crea el viernes por la tarde. Duración: 8 a 10 minutos.
 - Horizontal 1920x1080, con planos recompuestos: nunca un Short vertical con bandas a los lados.
-- Contenido: una historia larga nueva (4 minutos o más) y las mejores historias de la semana, unidas por un narrador o personaje con escenas nuevas. No alargar con pausas ni repeticiones.
+- Contenido: una historia larga nueva (4 minutos o más) y, si hay bastantes, las mejores historias de la semana unidas con escenas nuevas. No alargar con pausas ni repeticiones: mejor 4 minutos buenos que 8 con relleno; si sale más corto, decirlo.
 - Descripción con capítulos (empiezan en 0:00) y sin #shorts. Reutilizar las voces ya generadas de los Shorts para no gastar créditos.
 - Máximo 95 MB (límite de Windsor y de GitHub: 100 MB); ajustar el bitrate a la duración.
 - Los créditos de voz son primero para los Shorts diarios. Si no alcanzan, no hacer el largo y avisar.
@@ -36,3 +36,9 @@ Voces: ElevenLabs, plan sin confirmar (probablemente gratuito, sin licencia come
 - Generar cada frase una sola vez. Contar más con imagen, gestos y efectos; duración de 25 a 40 s.
 - No imitar ni clonar la voz de ElevenLabs con otra herramienta, ni la de personas reales.
 - El vídeo largo no debe gastar créditos nuevos: reutiliza los audios de los Shorts. Las escenas nuevas necesitan una voz gratuita que el usuario haya aprobado; si no la hay, no hacer el largo y avisar.
+
+## Cómo se hace un vídeo largo
+- `largo/motor.js` es el motor horizontal (personajes, sombras que actúan solas, subtítulos por frases). Copiar `largo/L01/` a `largo/L02/` y cambiar `guion.py`, `linea.py` (música), `escena.js` (un plano por frase) y `mini.js`.
+- Orden: `voces.py`, `linea.py`, `prueba.sh t1,t2,...` (hoja de contactos), `node ../render.js L02` (unos 25 minutos), `crear.sh`, `mini.js`.
+- Miniatura propia siempre: pocas palabras grandes y una pregunta visual. Se pone con `update_video_thumbnail`.
+- Qué funciona en YouTube para este estilo (búsqueda del 2026-12-22): premisa imposible en el título ("Si paso un año sin novia, me vuelvo estatua", "Todos son monstruos menos yo"), un protagonista distinto a los demás, secreto y giro final emotivo. Usar la estructura, nunca copiar título, personajes ni trama de otro canal.

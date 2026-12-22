@@ -5,3 +5,5 @@ music.wav
 mezcla.wav
 __pycache__/
 !publicar/*.mp4
+*.jpg.tmp
+largo/*/voz_tmp/
