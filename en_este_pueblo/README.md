@@ -9,7 +9,7 @@ Episodio 1: **Solo puedes decir 100 palabras al día** (52 s, 1080×1920, 30 fps
 - `linea.py`: orden y pausas de las frases, música y efectos. Genera `timeline.json` y `mezcla.wav`.
 - `scene.js`: decorados, personajes y animación de cada escena.
 - `render.js`: exporta los fotogramas. `node render.js 4,12.5` saca solo esos segundos para revisar.
-- `crear.sh`: hace todo y deja `final.mp4` (unos 15 minutos).
+- `crear.sh`: hace todo y deja `final.mp4` (unos 6 minutos con 4 núcleos).
 
 ## Requisitos
 Node con Playwright y Chromium, Python 3 con numpy y ffmpeg.

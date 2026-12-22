@@ -3,9 +3,9 @@ const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),pat
 const s=http.createServer((q,r)=>{const f=path.join(__dirname,decodeURI(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'Content-Type':mt[path.extname(f)]||'application/octet-stream'});r.end(d)})}).listen(0);
 const port=s.address().port,arg=process.argv[2];fs.mkdirSync('frames',{recursive:true});
 const FPS=30,N=Math.round(JSON.parse(fs.readFileSync('timeline.json')).dur*30);const list=arg?arg.split(',').map(x=>Math.round(x*FPS)):[...Array(N).keys()];
-const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const abrir=()=>chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const K=arg?1:4;const t0=Date.now();
-await Promise.all([...Array(K).keys()].map(async k=>{const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()=='error'&&console.log(m.text()));
+await Promise.all([...Array(K).keys()].map(async k=>{const b=await abrir();const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()=='error'&&console.log(m.text()));
 await p.goto(`http://localhost:${port}/index.html`);await p.waitForFunction('window.ready',null,{timeout:60000});
-for(let i=k;i<list.length;i+=K){if(!arg&&fs.existsSync(`frames/f${String(list[i]).padStart(4,'0')}.jpg`))continue;const d=await p.evaluate(t=>frame(t),list[i]/FPS);fs.writeFileSync(`frames/${arg?'t':'f'}${String(list[i]).padStart(4,'0')}.jpg`,Buffer.from(d.split(',')[1],'base64'))}}));
-console.log('ok',list.length,(Date.now()-t0)/1000);await b.close();s.close()})();
+for(let i=k;i<list.length;i+=K){if(!arg&&fs.existsSync(`frames/f${String(list[i]).padStart(4,'0')}.jpg`))continue;const d=await p.evaluate(t=>frame(t),list[i]/FPS);fs.writeFileSync(`frames/${arg?'t':'f'}${String(list[i]).padStart(4,'0')}.jpg`,Buffer.from(d.split(',')[1],'base64'))}await b.close()}));
+console.log('ok',list.length,(Date.now()-t0)/1000);s.close()})();
