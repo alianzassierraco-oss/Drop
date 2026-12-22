@@ -5,7 +5,7 @@ Estado: **activa desde el 2026-12-23**. Se crea a las 6:17 y se publica 1 Short 
 Voces: ElevenLabs, plan sin confirmar (probablemente gratuito, sin licencia comercial). Mientras el canal no gane dinero, la descripción lleva `Voces sintéticas: elevenlabs.io`. Antes de monetizar hace falta un plan de pago y revisar los vídeos ya publicados.
 
 ## Reglas acordadas
-- Un Short distinto al día, 14:00 hora de Colombia (America/Bogota). No se pide confirmación por vídeo.
+- Un Short distinto cada día de domingo a viernes, 14:00 hora de Colombia (America/Bogota).
 - Canal: @VillaBloquin, conector Windsor.ai `youtube`. Comprobar siempre que `channel_title` es "Villa Bloquín" antes de subir.
 - Historias para mayores de 13 años y adultos; `made_for_kids: false`. El dueño del canal puede cambiarlo.
 - Sin marcas, personajes ajenos ni personas reales. La descripción indica que las voces son sintéticas.
@@ -42,3 +42,8 @@ Voces: ElevenLabs, plan sin confirmar (probablemente gratuito, sin licencia come
 - Orden: `voces.py`, `linea.py`, `prueba.sh t1,t2,...` (hoja de contactos), `node ../render.js L02` (unos 25 minutos), `crear.sh`, `mini.js`.
 - Miniatura propia siempre: pocas palabras grandes y una pregunta visual. Se pone con `update_video_thumbnail`.
 - Qué funciona en YouTube para este estilo (búsqueda del 2026-12-22): premisa imposible en el título ("Si paso un año sin novia, me vuelvo estatua", "Todos son monstruos menos yo"), un protagonista distinto a los demás, secreto y giro final emotivo. Usar la estructura, nunca copiar título, personajes ni trama de otro canal.
+
+## Límite de subidas (Windsor gratuito)
+- **1 subida al día**; se renueva a medianoche del Pacífico (3:00 de Colombia en horario de invierno). Afecta a todas las subidas, aunque sean privadas o programadas.
+- Por eso: Short de domingo a viernes a las 14:00, y los sábados solo el vídeo largo a las 15:00. No esquivar el límite con otras cuentas ni pagar el plan.
+- Si una subida ya se gastó, dejarla para el día siguiente o dar el archivo al usuario para que lo suba él.
