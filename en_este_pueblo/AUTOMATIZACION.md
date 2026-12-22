@@ -47,3 +47,9 @@ Voces: ElevenLabs, plan sin confirmar (probablemente gratuito, sin licencia come
 - **1 subida al día**; se renueva a medianoche del Pacífico (3:00 de Colombia en horario de invierno). Afecta a todas las subidas, aunque sean privadas o programadas.
 - Por eso: Short de domingo a viernes a las 14:00, y los sábados solo el vídeo largo a las 15:00. No esquivar el límite con otras cuentas ni pagar el plan.
 - Si una subida ya se gastó, dejarla para el día siguiente o dar el archivo al usuario para que lo suba él.
+
+## Decisiones (2026-12-22)
+- El usuario no hace nada en el canal: crear, elegir, subir y configurar todo sin preguntarle. Informes de 2 o 3 líneas. Gastar pocos tokens: reutilizar motor y escenas, pocas pruebas. Sigue prohibido pagar o contratar.
+- Vídeos largos: unos 8 minutos, o menos si la historia no da para más.
+- Voz de los largos: Chatterbox Multilingual (licencia MIT, `pip install chatterbox-tts "setuptools<81"`, modelos de huggingface.co/ResembleAI/chatterbox), voz por defecto, español, exaggeration 0.75, cfg_weight 0.35 (muestra E, elegida por Claude porque el usuario delegó la decisión). Ejemplo en `largo/voz_libre/chatterbox_prueba.py`; tarda unas 5 veces la duración del audio en CPU. Si el usuario dice que no le gusta, dejar de usarla.
+- Los Shorts mantienen la voz del episodio 1.
