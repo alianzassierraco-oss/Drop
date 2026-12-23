@@ -62,3 +62,11 @@ Voces: ElevenLabs, plan sin confirmar (probablemente gratuito, sin licencia come
 - Orden de cada Short: 0-2 s regla y castigo a la vista; 2-10 s protagonista en apuros; 10-25 s empeora; final con giro corto que invite a volver a verlo.
 - Objetivo del usuario: un Short de 1 millón de vistas y 1.000 suscriptores cuanto antes. No comprar vistas ni suscriptores. Revisar vistas cada día y repetir el tipo de premisa que mejor funcione.
 - Elegir la premisa de `ideas.md` y marcarla al usarla; comprobar antes que ningún canal del nicho tenga ya ese título.
+
+## Movimiento y acabado (pedido del usuario, 2026-12-22, desde el episodio 2)
+- Que todo se mueva como en los canales grandes del nicho: nadie quieto. Caminar, correr, girar, señalar, caerse; anticipación y rebote en cada gesto; cabeza y ojos que siguen la acción; pelo, ropa y objetos con retraso.
+- Fondo vivo: gente que pasa, árboles, nubes, hierba y luces en movimiento.
+- Cámara: cambio de plano cada 1,5 a 3 s, con empujes, seguimientos y sacudidas en los golpes.
+- Aspecto: colores vivos, cielo con nubes, hierba y flores, casas con detalle, luz cálida y sombras suaves. Subtítulo de una palabra grande en el centro bajo.
+- Estilo propio: no copiar personajes, logos ni escenarios de otros canales ni de Roblox.
+- Comprobar el movimiento con tiras de fotogramas seguidos (cada 0,1 s), no solo con fotos sueltas.
