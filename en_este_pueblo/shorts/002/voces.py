@@ -1,7 +1,7 @@
 import json,base64,subprocess,sys,os
 from concurrent.futures import ThreadPoolExecutor
 from guion import G
-V={'nar':'nPczCjzI2devNBz1zQrb','mia':'cgSgspJ2msm6clMCkdW9'}
+V={'nar':'nPczCjzI2devNBz1zQrb','mia':'cgSgspJ2msm6clMCkdW9','leo':'cgSgspJ2msm6clMCkdW9'}
 def go(g):
     k,v,_,t=g
     if os.path.exists(f'voz/{k}.json'):return
