@@ -61,3 +61,4 @@ Voces: ElevenLabs, plan sin confirmar (probablemente gratuito, sin licencia come
 - Un emoji como mucho. Para los nuestros: título nuevo propio, sin copiar títulos, personajes ni tramas.
 - Orden de cada Short: 0-2 s regla y castigo a la vista; 2-10 s protagonista en apuros; 10-25 s empeora; final con giro corto que invite a volver a verlo.
 - Objetivo del usuario: un Short de 1 millón de vistas y 1.000 suscriptores cuanto antes. No comprar vistas ni suscriptores. Revisar vistas cada día y repetir el tipo de premisa que mejor funcione.
+- Elegir la premisa de `ideas.md` y marcarla al usarla; comprobar antes que ningún canal del nicho tenga ya ese título.
