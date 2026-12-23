@@ -1,7 +1,7 @@
 # Banco de ideas (2026-12-22). Usar en este orden y marcar las hechas.
 1. (guion listo en `guiones/002_no_apagues_la_luz.py`, para el 2026-12-23) NO APAGUES LA LUZ: lo que queda a oscuras desaparece; se va la luz en su casa.
-2. NADIE PUEDE LLORAR: cada lágrima inunda el pueblo; un niño pierde a su perro.
-3. MI MAMÁ SE ENCOGE: cada vez que trabaja por él, mengua; él descubre por qué.
+2. (hecha: 004) NADIE PUEDE LLORAR: cada lágrima inunda el pueblo; un niño pierde a su perro.
+3. (hecha: 003) MI MAMÁ SE ENCOGE: cada vez que trabaja por él, mengua; él descubre por qué.
 4. NO TOQUES EL TIMBRE: quien toca cambia de familia; un huérfano toca todos.
 5. NO DIGAS "MAÑANA": lo que aplazas no ocurre nunca; prometió ver a su abuelo mañana.
 6. MI HERMANO PESA CERO: vive atado a una cuerda; un día la suelta.
