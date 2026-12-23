@@ -70,3 +70,4 @@ Voces: ElevenLabs, plan sin confirmar (probablemente gratuito, sin licencia come
 - Aspecto: colores vivos, cielo con nubes, hierba y flores, casas con detalle, luz cálida y sombras suaves. Subtítulo de una palabra grande en el centro bajo.
 - Estilo propio: no copiar personajes, logos ni escenarios de otros canales ni de Roblox.
 - Comprobar el movimiento con tiras de fotogramas seguidos (cada 0,1 s), no solo con fotos sueltas.
+- Desde el 002, los Shorts se hacen con `largo/motor.js` en `shorts/NNN/` (copiar `shorts/002`: guion.py, voces.py, linea.py, escena.js, prueba.sh, crear.sh). Render de 28 s: unos 2 minutos.

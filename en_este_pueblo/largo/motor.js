@@ -2,9 +2,9 @@
 import * as T from 'three';
 import {RoundedBoxGeometry as RB} from 'a/geometries/RoundedBoxGeometry.js';
 await document.fonts.load('900 80px P');
-export const TL=await (await fetch('timeline.json')).json(),words=TL.words,ST=TL.st,W=1920,H=1080;
+export const TL=await (await fetch('timeline.json')).json(),words=TL.words,ST=TL.st,[W,H]=window.TAM||[1920,1080];
 const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,stencil:true});R.setSize(W,H,false);
-R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.NoToneMapping;
+R.shadowMap.enabled=true;R.localClippingEnabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.NoToneMapping;
 const S=new T.Scene();S.fog=new T.Fog(0x9cc6ee,45,110);
 const cam=new T.PerspectiveCamera(34,W/H,.1,300);
 const hemi=new T.HemisphereLight(0xcfe4ff,0xa8b98a,2.4);S.add(hemi);
@@ -39,11 +39,12 @@ const glowT=tex(128,128,(g)=>{const q=g.createRadialGradient(64,64,2,64,64,64);q
 const glowM=new T.SpriteMaterial({map:glowT,blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:.42,fog:false});
 const orbG=new T.SphereGeometry(.1,10,8),orbM=new T.MeshBasicMaterial({color:0xffe27a});
 function numTex(){const c=document.createElement('canvas');c.width=512;c.height=512;const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;let last;return{t,set(n,col){if(n===last)return;last=n;const g=c.getContext('2d');g.clearRect(0,0,512,512);g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.font=`900 ${String(n).length>4?126:String(n).length>2?235:320}px P`;g.fillText(n,256,272);t.needsUpdate=true}}}
-function faceTex(){let key;const c=document.createElement('canvas');c.width=c.height=512;const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return{t,set({blink=0,talk=0,sad=0,happy=0,look=0,tear=0}){const g=c.getContext('2d');g.clearRect(0,0,512,512);g.lineCap='round';
+function faceTex(){let key;const c=document.createElement('canvas');c.width=c.height=512;const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return{t,set({blink=0,talk=0,sad=0,happy=0,look=0,tear=0,wide=0,lookY=0}){const g=c.getContext('2d');g.clearRect(0,0,512,512);g.lineCap='round';
  for(const s of[-1,1]){const x=256+s*88+look*16;g.strokeStyle='#2b1a12';g.lineWidth=11;g.beginPath();g.moveTo(x-s*30,172-(sad?16:0));g.lineTo(x+s*30,172+(sad?6:-3));g.stroke();
   if(happy||blink>.6){g.lineWidth=10;g.beginPath();happy?g.arc(x,246,25,Math.PI*1.12,Math.PI*1.88):(g.moveTo(x-20,240),g.lineTo(x+20,240));g.stroke()}
-  else{g.fillStyle='#0c0a0c';g.beginPath();g.ellipse(x,236,20,31*(1-blink),0,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x+6,224,7*(1-blink),0,7);g.fill()}}
- const mx=256+look*10;if(talk>.12){g.fillStyle='#4a1412';g.beginPath();g.moveTo(mx-38,336);g.quadraticCurveTo(mx,342+talk*95,mx+38,336);g.closePath();g.fill();g.fillStyle='#fff';g.fillRect(mx-27,336,54,9)}
+  else if(wide){g.fillStyle='#fff';g.strokeStyle='#0c0a0c';g.lineWidth=7;g.beginPath();g.ellipse(x,232,34,44*(1-blink)+2,0,0,7);g.fill();g.stroke();g.fillStyle='#0c0a0c';g.beginPath();g.ellipse(x+look*13,234+lookY*14,15,20*(1-blink),0,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x+look*13+5,226+lookY*14,6*(1-blink),0,7);g.fill()}
+  else{g.fillStyle='#0c0a0c';g.beginPath();g.ellipse(x,236+lookY*8,20,31*(1-blink),0,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x+6,224+lookY*8,7*(1-blink),0,7);g.fill()}}
+ const mx=256+look*10;if(wide&&talk<=.12){g.fillStyle='#4a1412';g.beginPath();g.ellipse(mx,352,17,22,0,0,7);g.fill()}else if(talk>.12){g.fillStyle='#4a1412';g.beginPath();g.moveTo(mx-38,336);g.quadraticCurveTo(mx,342+talk*95,mx+38,336);g.closePath();g.fill();g.fillStyle='#fff';g.fillRect(mx-27,336,54,9)}
  else{g.strokeStyle='#4a1f18';g.lineWidth=9;g.beginPath();if(sad){g.moveTo(mx-24,350);g.quadraticCurveTo(mx,342,mx+24,350)}else{g.moveTo(mx-24,340);g.quadraticCurveTo(mx,358,mx+24,340)}g.stroke()}
  if(tear){g.fillStyle='#8fd6ff';for(const s of[-1,1]){const y=272+((tear*90+(s>0?40:0))%90);g.beginPath();g.ellipse(256+s*92,y,9,15,0,0,7);g.fill()}}
  t.needsUpdate=true}}}
