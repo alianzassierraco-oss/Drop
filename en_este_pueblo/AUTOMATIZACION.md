@@ -83,3 +83,5 @@ Voces: ElevenLabs, plan sin confirmar (probablemente gratuito, sin licencia come
 - Último vídeo: lunes 18 de enero de 2027. Desde el 19 de enero de 2027 NO crear, subir ni programar nada, aunque se dispare una tarea, hasta que el usuario pida reanudar.
 - Hasta entonces, seguir solo con el calendario normal aunque el usuario no escriba. Revisar cada vídeo completo antes de subirlo.
 - Voz libre en Shorts (003 y siguientes): `shorts/base.js` (mundo y personajes), `herramientas/voces_libres.py` → `elegir.py` (varias tomas: SEMILLA=21,22,23 EXAG=.6) → `recortar.py` (colas raras) → `linea.py` (verifica con Whisper y mezcla; debe dar 0 líneas a revisar). La voz libre a veces añade palabras inventadas al final: no saltarse la verificación. Descargar Whisper con HF_HUB_DISABLE_XET=1.
+- Desde el 2026-12-22 las subidas vuelven a ser todas de Claude (pedido del usuario): 1 al día. No repartir vídeos para que los suba el usuario.
+- Si Windsor agota su cuota y el RSS falla, las vistas salen en `youtube.com/channel/UC02OITNQAu6Hwl3wtTOrSvw/shorts` (campo accessibilityText).
