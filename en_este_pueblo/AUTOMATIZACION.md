@@ -53,3 +53,11 @@ Voces: ElevenLabs, plan sin confirmar (probablemente gratuito, sin licencia come
 - Vídeos largos: unos 8 minutos, o menos si la historia no da para más.
 - Voz de los largos: Chatterbox Multilingual (licencia MIT, `pip install chatterbox-tts "setuptools<81"`, modelos de huggingface.co/ResembleAI/chatterbox), voz por defecto, español, exaggeration 0.75, cfg_weight 0.35 (muestra E, elegida por Claude porque el usuario delegó la decisión). Ejemplo en `largo/voz_libre/chatterbox_prueba.py`; tarda unas 5 veces la duración del audio en CPU. Si el usuario dice que no le gusta, dejar de usarla.
 - Los Shorts mantienen la voz del episodio 1.
+
+## Patrones de los Shorts con más vistas (10 canales, datos del 2026-12-22)
+- Título de 3 a 5 palabras en forma de prohibición o regla: "NO BAJES LAS ESCALERAS" y "NO PISES EL COLOR" (47 M), "NADIE PISA EL SUELO" (51 M). También familia con una rareza: "Mi hermano NO siente dolor" (44 M).
+- La regla se entiende en el primer segundo SIN audio y afecta a algo cotidiano (escaleras, pelo, suelo, comida, voz, nombre). El castigo se ve enseguida.
+- Una sola idea que empeora paso a paso, un protagonista que no puede cumplirla, y final con giro o bucle.
+- Un emoji como mucho. Para los nuestros: título nuevo propio, sin copiar títulos, personajes ni tramas.
+- Orden de cada Short: 0-2 s regla y castigo a la vista; 2-10 s protagonista en apuros; 10-25 s empeora; final con giro corto que invite a volver a verlo.
+- Objetivo del usuario: un Short de 1 millón de vistas y 1.000 suscriptores cuanto antes. No comprar vistas ni suscriptores. Revisar vistas cada día y repetir el tipo de premisa que mejor funcione.
