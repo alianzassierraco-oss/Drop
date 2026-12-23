@@ -11,4 +11,6 @@ for a in sys.argv[2:]:
     for k,v,_,t in g.G:
         o=B/ep/'voz'/f'{k}.wav'
         if solo and solo!=k or not solo and o.exists():continue
-        torch.manual_seed(int(os.environ.get('SEMILLA',7)));w=m.generate(t,language_id='es',exaggeration=.75,cfg_weight=.35).squeeze().numpy();sf.write(str(o),w,m.sr);print(ep,k,round(len(w)/m.sr,1),flush=True)
+        for q in os.environ.get('SEMILLA','7').split(','):
+            if ',' in os.environ.get('SEMILLA',''):o=B/ep/'voz_tmp'/f'{k}_{q}.wav';o.parent.mkdir(exist_ok=True)
+            torch.manual_seed(int(q));w=m.generate(t,language_id='es',exaggeration=float(os.environ.get('EXAG',.75)),cfg_weight=.35).squeeze().numpy();sf.write(str(o),w,m.sr);print(ep,k,q,round(len(w)/m.sr,1),flush=True)

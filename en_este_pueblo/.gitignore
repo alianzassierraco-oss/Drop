@@ -7,3 +7,4 @@ __pycache__/
 !publicar/*.mp4
 *.jpg.tmp
 largo/*/voz_tmp/
+shorts/*/voz_tmp/
