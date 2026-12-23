@@ -78,3 +78,7 @@ Voces: ElevenLabs, plan sin confirmar (probablemente gratuito, sin licencia come
 - Desde el 2026-12-24, usar Chatterbox (MIT, gratis, uso comercial) también en los Shorts: ver `largo/voz_libre/chatterbox_prueba.py`. El 002 sale con las voces ya aprobadas.
 - Antes de pedir la monetización: rehacer con voz libre, o dejar sin monetizar, los vídeos 001, 002 y L01. Comprobar también si el crédito a elevenlabs.io debe ir en el título.
 - Meta mínima del canal: cubrir ElevenLabs Starter (unos 6 USD al mes) y Windsor Basic (23 USD al mes). No pagar nada antes.
+
+## FECHA DE PARADA (pedido del usuario, 2026-12-22)
+- Último vídeo: lunes 18 de enero de 2027. Desde el 19 de enero de 2027 NO crear, subir ni programar nada, aunque se dispare una tarea, hasta que el usuario pida reanudar.
+- Hasta entonces, seguir solo con el calendario normal aunque el usuario no escriba. Revisar cada vídeo completo antes de subirlo.
