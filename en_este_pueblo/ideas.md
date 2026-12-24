@@ -17,4 +17,4 @@
 
 ## ESPECIAL DE NAVIDAD, viernes 2026-12-25 a las 14:00 (pedido del usuario; ese día sustituye al Short normal. Después, calendario normal)
 NO MIRES EL RELOJ 🎄: en este pueblo, en Navidad, quien ya no está vuelve a cenar. Pero si alguien mira el reloj, se va. Una niña tapa todos los relojes para que su abuelo se quede. Al final es él quien le pide que lo mire: "Volveré el año que viene". Ella mira. Queda la silla vacía, y el plato sin comida.
-Tono tierno, no de miedo. Nieve, árbol con luces, cena, familia moviéndose. Voz libre (Chatterbox) y verificación. Pregunta final fácil: "¿Quién vuelve hoy a tu mesa?". 45 a 55 s. Comprobar que el título no exista ya en el nicho.
+Tono tierno, no de miedo. Nieve, árbol con luces, cena, familia moviéndose. Guion y voces ya hechos en `shorts/005` con la voz del 002. Pregunta final fácil: "¿Quién vuelve hoy a tu mesa?". 45 a 55 s. Comprobar que el título no exista ya en el nicho.

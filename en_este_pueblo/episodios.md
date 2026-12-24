@@ -5,3 +5,4 @@
 | 002 | NO APAGUES LA LUZ | Regla rara / hermanos / emotivo | Habitación de noche, calle, ventana | jjsyjyHhPNM | Publicado 2026-12-23 14:00. 6.217 vistas, 90 me gusta a las 16 h (el mejor arranque) |
 | 003 | MI MAMÁ SE ENCOGE | Familia / emotivo | Casa, taller de noche | gVQ9Qj8ZlSc | Subido y programado para el 2026-12-24 a las 14:00 (Colombia) |
 | 004 | PROHIBIDO LLORAR | Regla rara / emotivo | Pueblo inundado, tejados | OqpZHZyu1EE | Publicado por el usuario el 2026-12-22 por la noche (Colombia). 1.830 vistas, 26 me gusta a las 9 h; 5.659 y 37 a las 33 h |
+| 005 | NO MIRES EL RELOJ | Navidad / regla rara / emotivo | Casa en Nochebuena, cena, nieve | (pendiente) | Guion y voces (ElevenLabs) HECHOS en `shorts/005/`. Falta escena, música y render. Publicar el 2026-12-25 a las 14:00 (Colombia) |
