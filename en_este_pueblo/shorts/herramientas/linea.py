@@ -79,6 +79,12 @@ class Q:
     @classmethod
     def brillo(c,s,a=.05,n=20):
         for i in range(n):c.note(s+i*.055,m(72+[0,4,7,12,16,19,24][i%7]),a,1.4,c.bell)
+    # Tema propio de fondo (fondo.py): llamar desde musica.py, q.fondo(inicio, fin, volumen, suave)
+    @staticmethod
+    def fondo(a,b,vol=.3,suave=False):
+        from fondo import fondo,bajar_con_voz
+        i=int(max(0,a)*sr);n=min(int((b-a)*sr),N-i)
+        if n>0:x[i:i+n]+=vol*bajar_con_voz(fondo(n/sr,sr,suave)[:n],v[i:i+n],sr)
 from musica import musica
 musica(Q,m)
 y=v+x*.6;y*=.89/np.abs(y).max();y[-400:]*=np.linspace(1,0,400)
