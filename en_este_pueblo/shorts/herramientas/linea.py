@@ -6,7 +6,7 @@ ep=Path(__file__).resolve().parent.parent/sys.argv[1];sys.path.insert(0,str(ep))
 from guion import G
 from faster_whisper import WhisperModel
 M=WhisperModel('small',device='cpu',compute_type='int8',download_root=sys.argv[2],local_files_only=True)
-sr=44100;TONO={'nar':1,'nino':1.32,'mama':1.2,'vec':.86}
+sr=44100;TONO={'nar':1,'nino':1.32,'mama':1.2,'vec':.86,'nina':1.1,'abu':1}
 lim=lambda s:re.sub(r'[^a-zñ0-9]','',unicodedata.normalize('NFD',s.lower().replace('ñ','#')).encode('ascii','ignore').decode().replace('#','ñ'))
 def load(k,v):
     r=TONO[v];f=f'aresample=44100,asetrate={44100*r},aresample=44100,atempo={1/r:.4f},' if r!=1 else ''
