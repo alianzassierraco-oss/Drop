@@ -1,0 +1,20 @@
+"""008 - NO TE COMAS LA ÚLTIMA UVA (Fin de Año). (id, voz, pausa después, texto)"""
+G=[
+('g1','nar',.25,'No te comas la última uva.'),
+('g2','nar',.35,'Aquí, en Año Nuevo, cada uva borra un mal recuerdo.'),
+('b1','nar',.35,'Una uva: adiós al examen que perdiste.'),
+('b2','nar',.6,'Otra uva: adiós al corte de pelo de mamá.'),
+('h1','nar',.4,'Pero la última borra lo que más te dolió.'),
+('h2','nar',.6,'Y a Luna, este año, se le murió Toby.'),
+('k1','abu',.45,'Cómetela, mi niña. Ya no te va a doler.'),
+('n1','nar',.3,'Luna miró la foto de la pared.'),
+('n2','nina',.6,'Abuelo... ¿quién es ella?'),
+('n3','abu',.8,'No sé. Siempre estuvo ahí.'),
+('h3','nar',.4,'Era la abuela.'),
+('h5','nar',.7,'El año pasado, él sí se comió la suya.'),
+('m1','nar',.5,'Sonó la última campanada. Y Luna soltó la uva.'),
+('l1','nina',.5,'Prefiero que me duela, y que siga conmigo.'),
+('h4','nar',.5,'Y Toby volvió a correr en su memoria.'),
+('h6','nar',.6,'Y el abuelo lloró, sin saber por qué.'),
+('c1','nar',1.8,'¿Qué recuerdo no borrarías nunca?'),
+]
