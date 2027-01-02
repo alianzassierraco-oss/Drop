@@ -1,0 +1,20 @@
+"""009 - NO DIGAS "MAÑANA". (id, voz, pausa después, texto)"""
+G=[
+('g1','nar',.25,'No digas mañana.'),
+('g2','nar',.4,'Aquí, lo que dejas para mañana... desaparece.'),
+('b1','dani',.2,'¡Mañana hago la tarea!'),
+('b2','nar',.35,'Y puf: adiós, tarea.'),
+('b3','papa',.2,'Mañana empiezo la dieta.'),
+('b4','nar',.5,'Y puf: adiós, ensalada.'),
+('h1','nar',.4,'Hasta que la abuela preguntó cuándo iban a verla.'),
+('k1','papa',.4,'Mañana, mamá. Mañana.'),
+('m1','nar',.6,'Llevaba un año diciéndole lo mismo.'),
+('m3','nar',.5,'Y cada tarde, ella ponía tres platos en la mesa.'),
+('m2','nar',.35,'Y esa tarde, la casa de la abuela empezó a borrarse.'),
+('n1','dani',.35,'¡Papá, corre! ¡Tiene que ser hoy!'),
+('n2','nar',.5,'Primero se borró el techo. Después, las paredes. Después, ella.'),
+('n4','nar',.5,'Solo quedaba su mano, diciendo adiós.'),
+('n3','papa',.6,'¡Mamá! Hoy. Vine hoy.'),
+('h3','nar',.6,'Y todo volvió. Hasta el pastel.'),
+('c1','nar',1.9,'¿A quién vas a llamar hoy?'),
+]
